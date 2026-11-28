@@ -871,7 +871,31 @@
     "conv": 4.0,
     "cost": 1973
    }
+  },
+  "2026-11-29": {
+   "com.purplusnow.abysslantern": {
+    "campaigns": [
+     "AbyssLantern_KR_AOS_Live",
+     "AbyssLantern_TW_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 52
+   },
+   "com.purplusnow.haedamhouse": {
+    "campaigns": [
+     "HaedamHouse_KR_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 228
+   },
+   "com.purplusnow.secondactlife": {
+    "campaigns": [
+     "SALife_KR_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 2
+   }
   }
  },
- "updated": "2026-11-29T06:32:48+09:00"
+ "updated": "2026-11-29T07:32:48+09:00"
 }
