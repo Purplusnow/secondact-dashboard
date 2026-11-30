@@ -889,7 +889,7 @@
      "CrownCoin_US_AOS_Live",
      "CrownCoin_KR_AOS_Live"
     ],
-    "conv": 16.0,
+    "conv": 17.0,
     "cost": 3575
    },
    "com.purplusnow.haedamhouse": {
@@ -915,9 +915,16 @@
      "CrownCoin_TH_AOS_Live"
     ],
     "conv": 0.0,
-    "cost": 2
+    "cost": 7
+   },
+   "com.purplusnow.secondactlife": {
+    "campaigns": [
+     "SALife_KR_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 1
    }
   }
  },
- "updated": "2026-11-30T22:32:54+09:00"
+ "updated": "2026-11-30T23:32:53+09:00"
 }
