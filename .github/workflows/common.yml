@@ -54,6 +54,14 @@ jobs:
       GCP_SA_BLOOMDO: ${{ secrets.GCP_SA_BLOOMDO }}
       GCP_SA_AMBEROLL: ${{ secrets.GCP_SA_AMBEROLL }}
       GCP_SA_SUBWAYLIVE: ${{ secrets.GCP_SA_SUBWAYLIVE }}
+      GCP_SA_ENGRAM: ${{ secrets.GCP_SA_ENGRAM }}
+      GCP_SA_EYETRAINING: ${{ secrets.GCP_SA_EYETRAINING }}
+      GCP_SA_PILLBLOOM: ${{ secrets.GCP_SA_PILLBLOOM }}
+      GCP_SA_CLOUDGUARDIANS: ${{ secrets.GCP_SA_CLOUDGUARDIANS }}
+      GCP_SA_YUNSEULINN: ${{ secrets.GCP_SA_YUNSEULINN }}
+      GCP_SA_FINDYOURTRUESELF: ${{ secrets.GCP_SA_FINDYOURTRUESELF }}
+      GCP_SA_KNOTFALL: ${{ secrets.GCP_SA_KNOTFALL }}
+      GCP_SA_POCKETPITWALL: ${{ secrets.GCP_SA_POCKETPITWALL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
