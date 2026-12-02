@@ -1,6 +1,6 @@
 # 핸드오프 — SECONDACT BOARD
 
-최종 업데이트: 2026-11-10
+최종 업데이트: 2026-12-02
 
 터미널에서 이 리포 작업을 이어받는 사람을 위한 문서. 구조·계산규칙은 `README.md` 에 있고
 여기엔 **README 에 없거나 README 가 틀린 것, 그리고 이미 결론이 난 것**만 적는다.
@@ -85,6 +85,9 @@ git pull --rebase
   - **표준 `purchase` 를 안 남기는 앱**은 자체 `iap_purchase` 를 읽는다(2026-11-17). 앱마다 금액 키가 다름: `value`+`currency`(Monet 템플릿: 월드 레스토랑·한붓길·자이로그리드) · `micros`+`currency`(빗물초밥·심연의 등불) · `won`(꿀벌 건축가) · `sku` 만(해담하우스 → `SKU_PRICE` 정가, 해외는 USD 정가 근사). 그날 표준 `purchase` 가 있으면 그것만 쓴다. 금액을 못 정하면 `::warning::` — 새 앱이면 `SKU_PRICE` 에 추가. 바둑(구독)은 `purchase_done` 이라 아직 안 읽는다(구독자 0).
   - **위조 결제 거르기(2026-11-18):** 자체 `iap_purchase` 의 주문번호(`order_id`/`order`)가 Play 형식 `GPA.dddd-dddd-dddd-ddddd` 가 아니면 뺀다(`::warning::` 로 건수만 남김). 11/17 23:30~11/18 01:27 심연의 등불에서 한국·대만 기기 2대가 5마디 가짜 주문번호 + `currency=USD` 로 ₩119,000 진주 상품을 74번 '결제'해 ₩64만이 잡혔던 일. 심연의 등불은 영수증 서명 확인(`ENFORCE_SIGNATURE=true`)이 있지만 기기 안에서 하는 확인이라 변조 앱이 우회한다 — 막으려면 서버(Play Developer API) 검증이 필요(게임 쪽 일).
 
+- **인생 2막 `purchase` 누락 보충(2026-12-02):** 게임은 가격 정보(ProductDetails)가 없으면 `purchase` 대신 `purchase_anomaly(reason=no_price)` 만 남긴다(위조 방지용, `SecondActLife2/scripts/autoload/analytics.gd`). 결제 중 앱이 재시작돼 '중단된 결제 복구'로 지급되면 플러그인 `details` 캐시가 비어 있어 이 경로를 탄다. 그래서 `tools/iap.py` 가 같은 날·유저·상품의 `purchase` 가 없는 Firebase 자동 `in_app_purchase`(value = **micros**)로 채운다. 첫 사례: 12/02 베트남 `starter_leap` VND 103,000(주문 GPA.3375-1534-6268-55560). 게임 쪽 근본 수정(복구 시 상품 조회 후 지급)은 급하지 않음 — 형 승인 전엔 SecondActLife2 에 안 넘긴다.
+- **VND 는 GA4 값에 세금이 빠져 있다(2026-12-02):** 위 주문이 정가 103,000 + 세금 11,444, 예상 수익 ₩4,474(= 103,000×0.85×환율). `config.json` `ga4_tax_exclusive: ["USD","VND"]` — GA4 출처 값엔 `tax_rates` 를 안 나눈다. 9월 손입력 VND 는 세금 포함 합계라 기존대로 나눈다(`portfolio.js` `taxG`). **CAD(12.9%)·IDR 도 같은 '세금 별도' 나라일 가능성** — 주문 하나로 확인되면 목록에 추가.
+
 ## 3. 열려 있는 결정 — 형 답을 기다리는 것
 
 1. **광고비 규모.** 2026-10-27 기준 유저당 LTV30 ≈ ₩76~108 인데 CPI ₩240~262 다.
@@ -136,6 +139,9 @@ git pull --rebase
 
 - **`docs/*.js` 나 `docs/style.css` 를 고쳤으면 커밋 전에 `python3 tools/stamp.py`.**
   안 하면 배포 후 10분간 브라우저가 옛 파일을 쓴다(README 에도 있다).
+- **수집은 앱별 병렬(2026-12-02):** `common.py` `pmap`(스레드 8개, `WORKERS` 로 조절)을 `common`·`gamestats`·`iap_apps` 가 같이 쓴다. 병목은 데이터가 아니라 앱마다 1~2초짜리 BigQuery 왕복 5~6번이었다. `common` 워크플로 수집 단계 약 5분 → 1분 20초. 새 앱 스크립트를 만들면 루프를 `pmap` 으로.
+- **로컬 `gh`:** 2026-12-02 `gh auth login` + `gh auth setup-git` 으로 로컬 푸시가 된다. 워크플로 파일을 고친 커밋은 토큰에 `workflow` 범위가 있어야 푸시된다(`gh auth refresh -h github.com -s workflow` 로 붙임). **`gh secret set` 은 Claude 자동 모드에서 막힌다** — 형이 `!` 로 직접 친다.
+- **새 앱 BigQuery 붙이기 순서**(2026-12-02 3종 실측): ① Firebase › 프로젝트 설정 › 통합 › BigQuery 연결(서울 `asia-northeast3`, 무료 요금제면 '매일'만) ② GCP 서비스계정 `<앱>-bq` + 역할 3개(BigQuery 데이터 뷰어·BigQuery 작업 사용자·Cloud Datastore 뷰어) ③ JSON 키 → `~/dev/keystore/<앱>-bq.json`(600) ④ `gh secret set GCP_SA_<KEY>` ⑤ `gh workflow run common.yml -f days=30 -f only=<key>`. 새로 연결한 날엔 `no_dataset` 이고 다음 날부터 잡힌다.
 - **`git add -A` 금지** — 병렬 작업 중이면 남의 파일을 삼킨다. 파일을 지정하고 커밋 후 `--stat` 대조.
 - **커밋 신원은 전역 설정을 쓴다.** `-c user.email` 로 우회하지 말 것(pre-commit 훅이 막는다).
 - **수집 스크립트를 고쳐 푸시한 직후에 `gh workflow run` 하면 옛 커밋으로 돈다**(2026-11-12 실측 — 푸시 직후 디스패치가 한 단계 전 sha 를 잡았다). 몇 초 두고 돌리고, `gh run view <id> --json headSha` 로 확인.
@@ -202,6 +208,11 @@ git pull --rebase
    (Play Console › 다운로드 보고서 › 재무 › 'Cloud Storage URI 복사'). 그 전까진 월말에 zip 을 받아 `playsales.py --zip`.
 3. ~~Google Ads 스크립트 다시 붙여넣기~~ (마케팅비를 화면에서 빼서 보류) — `tools/google-ads-script.js` 에 캠페인→앱 패키지별 비용(`appRows`)을 추가했다.
 4. ~~유저 의견 403~~ → **2026-11-12 해결.** 인생 2막·바둑·꿀벌 건축가·머지 레일웨이·빗물초밥·얼굴 나이 변화 기록·프라이빗 카메라의 BigQuery 계정에 'Cloud Datastore 뷰어'를 Claude 가 콘솔에서 추가했다(형 지시). 포켓 아케이드(404)·얼굴 나이 변화 기록·프라이빗 카메라(Firestore API 미사용 403)는 **의견 기능 자체가 없다** — `feedback.py` 가 `no_feature` 로 가른다, 해무사진관·광고 수익 대시보드는 Firebase 미연결. 유저 의견 표는 모든 앱을 열로 보이고 못 읽는 앱은 '—'+이유.
+
+### 2026-12-02 신규 앱 반영
+출시 5종 추가(출시일 순): 엔그램(11/17)·눈 운동 트레이닝(11/18)·필블룸(11/18)·구름 수호대(11/20)·윤슬여관(11/23), 색 23~27. 전부 키 등록·백필 완료 — 눈 운동 트레이닝만 12/02 에 BigQuery 를 처음 연결해 12/03 부터 데이터. 미출시 3종(진짜 나를 찾아서·노트폴·Pocket Pitwall, 색 28~30)은 `review: true` 로 숨김(키 없음). 정책 페이지 중 `btc-analysis` 는 패키지가 없어 제외.
+- **블룸두·앰버롤·드레이크윙 유저 의견 403** — 서비스계정에 Cloud Datastore 뷰어가 없다. 형 답 대기(콘솔에서 붙이면 끝).
+- **광고:** 11/30 전 캠페인 중단(형: 돈이 없어서). 12/02 해담하우스 KR 만 재개 — 하루 ₩1만 안팎, 신규 4→43명, 당일 인앱 ₩8,800. 11/13~11/30 앱별 광고비 vs 매출은 해담하우스·왕관과 금화가 흑자, 월드 레스토랑 투어·머지 레일웨이는 손해.
 
 ### 게임명 가리기 · 유형 태그 (2026-11-12)
 - **'게임명 가리기'** 버튼(캡처·외부 공유용)은 **앱별 DAU 카드 안에만** 있고 그 카드의 이름만 '프로젝트 N'(목록 순서)으로 바꾼다(형 지시 2026-11-12 — 처음엔 전체였다가 좁힘). localStorage `pf-mask`. 옆 그림 아이콘 = **카드만 PNG 저장**(누를 때 cdnjs html2canvas 1.4.1 로드, 2배 해상도, 버튼은 빼고 찍는다, 파일명 `dau-날짜[-masked].png`).
