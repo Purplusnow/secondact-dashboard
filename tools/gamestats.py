@@ -29,7 +29,7 @@ from datetime import datetime, timedelta, timezone
 from google.cloud import bigquery
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from common import client_for, find_dataset, pick_suffixes  # noqa: E402
+from common import client_for, find_dataset, pick_suffixes, pmap  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APPS = ROOT / "docs" / "data" / "apps.json"
@@ -235,14 +235,17 @@ def main() -> int:
     specs = json.loads(SPECS.read_text(encoding="utf-8"))["games"]
     doc = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"games": {}}
     total = 0.0
-    for key, spec in specs.items():
-        if ONLY and key not in ONLY or key not in apps:
-            continue
+    todo = [k for k in specs if not (ONLY and k not in ONLY or k not in apps)]
+
+    def one(key):
         try:
-            res = collect(apps[key], spec)
+            return collect(apps[key], specs[key])
         except Exception as e:
             res = {**doc["games"].get(key, {}), "status": "error", "msg": str(e)[:400]}
             print(f"  {key}: 오류 {res['msg']}")
+            return res
+
+    for key, res in zip(todo, pmap(one, todo)):
         if res.get("status") == "ok":
             total += res["scan_mb"]
         elif res.get("status") != "error":

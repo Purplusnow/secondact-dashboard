@@ -25,10 +25,13 @@ provisional=true 를 단다(확정본은 26~34시간 늦게 온다).
 """
 from __future__ import annotations
 
+import io
 import json
 import os
 import pathlib
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
 from google.cloud import bigquery
@@ -43,6 +46,50 @@ MAX_GB = float(os.environ.get("MAX_GB") or 3)
 ONLY = {s for s in (os.environ.get("ONLY") or "").split(",") if s}
 RET_DAYS = (1, 3, 7, 14, 30)
 EVENT_DAYS = 14
+
+
+WORKERS = int(os.environ.get("WORKERS") or 8)
+
+
+class _ThreadOut:
+    """스레드마다 print 를 따로 모으는 stdout — 병렬로 돌아도 로그가 앱별로 한 덩어리씩 찍힌다."""
+    def __init__(self, real):
+        self.real, self.tl = real, threading.local()
+
+    def write(self, x):
+        buf = getattr(self.tl, "buf", None)
+        return (buf or self.real).write(x)
+
+    def flush(self):
+        self.real.flush()
+
+
+def pmap(fn, items, workers: int = WORKERS) -> list:
+    """앱마다 하는 BigQuery 작업을 동시에 돌린다(2026-12-02).
+
+    느린 이유는 데이터 양이 아니라 왕복이었다 — 앱마다 데이터셋 찾기·테이블 목록·드라이런·본 쿼리로
+    1~2초짜리 대기가 5~6번, 이걸 20여 개 앱에 줄 세워 하니 공통지표 132초·앱별 인앱 87초·게임별 75초.
+    결과·로그는 items 순서 그대로 돌려준다. fn 안에서 예외를 직접 처리할 것(여기선 그대로 올린다)."""
+    items = list(items)
+    if not isinstance(sys.stdout, _ThreadOut):
+        sys.stdout = _ThreadOut(sys.stdout)
+    out = sys.stdout
+
+    def run(x):
+        out.tl.buf = io.StringIO()
+        try:
+            return fn(x), out.tl.buf.getvalue()
+        finally:
+            out.tl.buf = None
+
+    res = []
+    with ThreadPoolExecutor(max(1, workers)) as ex:
+        for f in [ex.submit(run, x) for x in items]:
+            r, log = f.result()
+            out.real.write(log)
+            out.real.flush()
+            res.append(r)
+    return res
 
 
 def client_for(secret: str) -> bigquery.Client | None:
@@ -277,9 +324,9 @@ def main() -> int:
     apps = json.loads(APPS.read_text(encoding="utf-8"))["apps"]
     doc = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"apps": {}}
     total = 0.0
-    for app in apps:
-        if ONLY and app["key"] not in ONLY:
-            continue
+    todo = [a for a in apps if not (ONLY and a["key"] not in ONLY)]
+
+    def one(app):
         prev = doc["apps"].get(app["key"], {})
         try:
             res = collect(app, prev)
@@ -287,6 +334,9 @@ def main() -> int:
             res = {**prev, "status": "error", "msg": str(e)[:300]}
         if res.get("status") != "ok":
             print(f"  {app['key']}: {res.get('status')} {res.get('msg', '')}")
+        return res
+
+    for app, res in zip(todo, pmap(one, todo)):
         total += res.get("scan_mb", 0) if res.get("status") == "ok" else 0
         doc["apps"][app["key"]] = res
     doc["updated"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")

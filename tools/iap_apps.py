@@ -19,7 +19,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import client_for, find_dataset, pick_suffixes  # noqa: E402
+from common import client_for, find_dataset, pick_suffixes, pmap  # noqa: E402
 
 from google.cloud import bigquery  # noqa: E402
 
@@ -56,22 +56,22 @@ def main() -> None:
         doc = {"apps": {}, "scanned": {}}
     today = datetime.now(KST).date()
 
-    for a in apps:
+    def one(a):  # 앱 하나 — pmap 으로 동시에 돈다(앱마다 다른 키만 건드린다)
         k = a["key"]
         if k in SKIP or a.get("review") or not a.get("secret") or not a.get("project"):
-            continue
+            return
         c = client_for(a["secret"])
         if c is None:
-            continue
+            return
         try:
             ds, loc = find_dataset(c, a["project"])
             if not ds:
-                continue
+                return
             last = doc["scanned"].get(k)
             days = FIRST_DAYS if not last else max(MIN_DAYS, (today - date.fromisoformat(last)).days + 1)
             suf, _, _ = pick_suffixes(c, a["project"], ds, today - timedelta(days=days), today)
             if not suf:
-                continue
+                return
             lst = ", ".join(f"'{s}'" for s in suf)
             sql = f"""
               SELECT FORMAT_TIMESTAMP('%Y-%m-%d', TIMESTAMP_MICROS(event_timestamp), 'Asia/Seoul') AS d,
@@ -85,7 +85,7 @@ def main() -> None:
             gb = dry.total_bytes_processed / 1e9
             if gb > MAX_GB:
                 print(f"::warning::{k} {gb:.2f}GB > {MAX_GB}GB — 건너뜀")
-                continue
+                return
             got: dict[str, dict] = {}
             cust: dict[str, dict] = {}
             fake: dict[str, int] = {}
@@ -152,6 +152,8 @@ def main() -> None:
             print(f"{k}: {days}일 · {gb * 1000:.0f}MB · {got or '결제 없음'}")
         except Exception as e:  # 한 앱이 실패해도 나머지는 받는다
             print(f"::warning::{k} 실패: {str(e)[:200]}")
+
+    pmap(one, apps)
 
     doc["apps"] = {k: dict(sorted(v.items())) for k, v in sorted(doc["apps"].items())}
     doc["updated"] = datetime.now(KST).isoformat(timespec="seconds")
