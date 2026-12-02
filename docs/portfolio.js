@@ -148,6 +148,8 @@
     return r || S.cfg.fx_fallback[cur] || 0;
   }
   const tax = c => { const t = S.cfg.tax_rates; return typeof t[c] === 'number' ? t[c] : (t._default || 0); };
+  // GA4 value 는 '세금 별도' 통화에선 이미 세전 정가다(VND: 2026-12-02 주문 정가 103,000 + 세금 11,444 → GA4 103,000). 손으로 넣은 '합계'와 달리 나누지 않는다.
+  const taxG = c => ((S.cfg.ga4_tax_exclusive || []).includes(c) ? 0 : tax(c));
 
   /* ── 모델: 앱 × 날짜 ─────────────────────────────── */
   function model() {
@@ -194,7 +196,8 @@
     for (const r of S.daily) {
       if (!r.iap || covered(r.date)) continue;
       const parts = typeof r.iap === 'number' ? [['KRW', r.iap]] : Object.entries(r.iap);
-      const amt = sum(parts.map(([c, x]) => (x * rate(c, r.date)) / (1 + tax(c)))) * (1 - fee);
+      const tx = r.iap_src === 'ga4' ? taxG : tax;
+      const amt = sum(parts.map(([c, x]) => (x * rate(c, r.date)) / (1 + tx(c)))) * (1 - fee);
       M.apps.secondact.iap[r.date] = amt;
       if (r.iap_src === 'ga4') M.apps.secondact.iapProv[r.date] = true;
     }
@@ -203,7 +206,7 @@
       if (!M.apps[k] || k === 'secondact') continue;
       for (const [d, parts] of Object.entries(byDay)) {
         if (lastOrder && d <= lastOrder) continue;
-        const amt = sum(Object.entries(parts).map(([c, x]) => (x * rate(c, d)) / (1 + tax(c)))) * (1 - fee);
+        const amt = sum(Object.entries(parts).map(([c, x]) => (x * rate(c, d)) / (1 + taxG(c)))) * (1 - fee);
         M.apps[k].iap[d] = (M.apps[k].iap[d] || 0) + amt;
         M.apps[k].iapProv[d] = true;
       }

@@ -75,14 +75,31 @@ def fetch(suffixes: list[str]) -> dict[str, dict[str, float]]:
     val = ("COALESCE((SELECT value.double_value FROM UNNEST(event_params) WHERE key='value'),"
            "(SELECT value.float_value FROM UNNEST(event_params) WHERE key='value'),"
            "CAST((SELECT value.int_value FROM UNNEST(event_params) WHERE key='value') AS FLOAT64))")
+    # 게임의 `purchase` 가 빠진 결제는 Firebase 자동 `in_app_purchase`(value = micros)로 채운다.
+    # 게임은 가격 정보(ProductDetails)가 없으면 `purchase` 대신 purchase_anomaly(no_price)만 남긴다 —
+    # 결제 중 앱이 재시작돼 '중단된 결제 복구'로 지급될 때 생긴다(2026-12-02 베트남 starter_leap
+    # VND 103,000, 주문 GPA.3375-1534-6268-55560 으로 확인). 같은 날·유저·상품의 `purchase` 가
+    # 있으면 자동 이벤트는 버린다(평소엔 둘 다 찍히므로 이중 집계 방지).
+    pid = "(SELECT value.string_value FROM UNNEST(event_params) WHERE key='product_id')"
+    day = "FORMAT_TIMESTAMP('%Y-%m-%d', TIMESTAMP_MICROS(event_timestamp), 'Asia/Seoul')"
     rows = client.query(f"""
-      SELECT
-        FORMAT_TIMESTAMP('%Y-%m-%d', TIMESTAMP_MICROS(event_timestamp), 'Asia/Seoul') AS d,
-        (SELECT value.string_value FROM UNNEST(event_params) WHERE key='currency') AS cur,
-        SUM({val}) AS amt,
-        COUNT(*) AS n
-      FROM {TABLE}
-      WHERE _TABLE_SUFFIX IN ({lst}) AND event_name = 'purchase'
+      WITH ev AS (
+        SELECT {day} AS d, user_pseudo_id AS u, {pid} AS pid, event_name AS e,
+               UPPER((SELECT value.string_value FROM UNNEST(event_params) WHERE key='currency')) AS cur,
+               {val} AS v
+        FROM {TABLE}
+        WHERE _TABLE_SUFFIX IN ({lst}) AND event_name IN ('purchase', 'in_app_purchase')
+          AND IFNULL(geo.country, '') != ''
+      ),
+      game AS (SELECT DISTINCT d, u, pid FROM ev WHERE e = 'purchase')
+      SELECT d, cur, SUM(amt) AS amt, COUNTIF(src = 'auto') AS auto_n
+      FROM (
+        SELECT d, cur, v AS amt, 'game' AS src FROM ev WHERE e = 'purchase'
+        UNION ALL
+        SELECT a.d, a.cur, a.v / 1e6, 'auto' FROM ev a
+        LEFT JOIN game g ON g.d = a.d AND g.u = a.u AND IFNULL(g.pid, '') = IFNULL(a.pid, '')
+        WHERE a.e = 'in_app_purchase' AND g.u IS NULL
+      )
       GROUP BY d, cur
       HAVING amt > 0
       ORDER BY d
@@ -93,6 +110,8 @@ def fetch(suffixes: list[str]) -> dict[str, dict[str, float]]:
         if not cur:
             continue
         amt = float(r["amt"] or 0.0)
+        if r["auto_n"]:
+            print(f"  {r['d']} {cur}: 게임 purchase 누락분 {r['auto_n']}건을 in_app_purchase 로 채움")
         # 소수 없는 통화(원·엔·동 등)는 정수로 떨어뜨려 수동 입력과 모양을 맞춘다.
         out.setdefault(r["d"], {})[cur] = round(amt, 2) if amt % 1 else int(amt)
     return out
