@@ -427,11 +427,18 @@
 
     $('#pf-tiles').innerHTML = [
       tile('이번 달 매출', krw(monRev), `광고 ${krw(monAd)} · 인앱 ${krw(monIap)}${proj ? ` · 예상 ${krw(proj)}` : ''}`),
-      // 이번 달 광고비(형 지시 2026-12-03) — daily.json ads = Google Ads 계정 합계(원). 손익 = 이번 달 매출 − 광고비.
-      (() => {
-        const sp = sum(S.daily.filter(r => r.date >= mStart && r.date <= today).map(r => r.ads || 0)), pl = monRev - sp;
-        const yd = (S.daily.find(r => r.date === yday) || {}).ads || 0;
-        return tile('이번 달 광고비', krw(sp), `손익 ${pl < 0 ? '−' : '+'}${krw(Math.abs(pl))} (매출 − 광고비) · 어제 ${krw(yd)}`);
+      // 이번 달 광고비·순익(형 지시 2026-12-03) — daily.json ads = Google Ads 계정 합계(원).
+      // 순익 = 이번 달 매출(세금·수수료 뗀 실수령) − 광고비. 다른 비용 항목은 아직 없다.
+      // 예상 순익 = 예상 매출 − (지난날 하루 평균 광고비 × 이달 일수).
+      ...(() => {
+        const adsOf = ds => sum(S.daily.filter(r => ds.includes(r.date)).map(r => r.ads || 0));
+        const sp = adsOf(mDays), net = monRev - sp, yd = adsOf([yday]);
+        const pnet = past.length ? proj - (adsOf(past) / past.length) * dim : 0;
+        const sgn = v => (v < 0 ? '−' : '') + krw(Math.abs(v));
+        return [
+          tile('이번 달 광고비', krw(sp), `어제 ${krw(yd)} · 오늘 ${krw(adsOf([today]))}`),
+          tile('이번 달 순익', sgn(net), `매출 − 광고비${past.length ? ` · 예상 ${sgn(pnet)}` : ''}`),
+        ];
       })(),
       tile('오늘 매출', krw(tot(rev, [today])), `광고 ${krw(tot(ad, [today]))} · 인앱 ${krw(tot(iap, [today]))} · 진행 중${S.dailySynced && S.dailySynced.admob ? ' (' + S.dailySynced.admob.slice(11, 16) + ' 기준)' : ''}`),
       tile('어제 매출', krw(ydRev), `광고 ${krw(tot(ad, [yday]))} · 인앱 ${krw(tot(iap, [yday]))} · 7일 평균 ${krw(wkAvg)}`),
