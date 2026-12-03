@@ -1692,13 +1692,13 @@
     },
     {
       "date": "2026-12-03",
-      "ads": 12337,
+      "ads": 12402,
       "admob": {
-        "USD": 7.54
+        "USD": 7.62
       },
       "admob_apps": {
         "Crown & Coin: Idle Estate": 3.0,
-        "Second Act: Property Tycoon": 1.79,
+        "Second Act: Property Tycoon": 1.87,
         "FaceLapse: AI Face Age": 1.77,
         "Abyss Lantern: Idle Deep RPG": 0.6,
         "World Restaurant Tour": 0.18,
@@ -1713,13 +1713,21 @@
     },
     {
       "date": "2026-12-04",
-      "ads": 7
+      "ads": 844,
+      "admob": {
+        "USD": 0.13
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.06,
+        "Second Act: Property Tycoon": 0.06,
+        "Cloud Guardians: Merge Defense": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-02T21:15:06+09:00",
-    "ads": "2026-12-04T00:32:53+09:00",
-    "admob": "2026-12-04T00:32:54+09:00",
+    "ads": "2026-12-04T01:33:01+09:00",
+    "admob": "2026-12-04T01:33:02+09:00",
     "iap_scanned": "2026-12-03"
   }
 }
