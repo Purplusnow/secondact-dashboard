@@ -1692,7 +1692,7 @@
     },
     {
       "date": "2026-12-03",
-      "ads": 12402,
+      "ads": 12517,
       "admob": {
         "USD": 7.62
       },
@@ -1713,21 +1713,23 @@
     },
     {
       "date": "2026-12-04",
-      "ads": 844,
+      "ads": 1154,
       "admob": {
-        "USD": 0.13
+        "USD": 0.25
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 0.06,
-        "Second Act: Property Tycoon": 0.06,
-        "Cloud Guardians: Merge Defense": 0.01
+        "Crown & Coin: Idle Estate": 0.12,
+        "Second Act: Property Tycoon": 0.07,
+        "Merge Railway: Train Makeover": 0.04,
+        "Cloud Guardians: Merge Defense": 0.01,
+        "World Restaurant Tour": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-02T21:15:06+09:00",
-    "ads": "2026-12-04T01:33:01+09:00",
-    "admob": "2026-12-04T01:33:02+09:00",
+    "ads": "2026-12-04T02:32:55+09:00",
+    "admob": "2026-12-04T02:32:56+09:00",
     "iap_scanned": "2026-12-03"
   }
 }
