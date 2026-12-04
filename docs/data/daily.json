@@ -1713,7 +1713,7 @@
     },
     {
       "date": "2026-12-04",
-      "ads": 21753,
+      "ads": 21911,
       "admob": {
         "USD": 8.8
       },
@@ -1733,21 +1733,23 @@
     },
     {
       "date": "2026-12-05",
-      "ads": 79,
+      "ads": 838,
       "admob": {
-        "USD": 0.08
+        "USD": 0.53
       },
       "admob_apps": {
-        "Abyss Lantern: Idle Deep RPG": 0.06,
-        "Crown & Coin: Idle Estate": 0.01,
-        "Second Act: Property Tycoon": 0.01
+        "Second Act: Property Tycoon": 0.17,
+        "Abyss Lantern: Idle Deep RPG": 0.15,
+        "FaceLapse: AI Face Age": 0.13,
+        "Crown & Coin: Idle Estate": 0.06,
+        "Merge Railway: Train Makeover": 0.02
       }
     }
   ],
   "synced": {
     "iap": "2026-12-02T21:15:06+09:00",
-    "ads": "2026-12-05T00:32:54+09:00",
-    "admob": "2026-12-05T00:32:55+09:00",
+    "ads": "2026-12-05T01:33:01+09:00",
+    "admob": "2026-12-05T01:33:02+09:00",
     "iap_scanned": "2026-12-04"
   }
 }
