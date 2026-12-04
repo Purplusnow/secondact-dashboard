@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -1713,29 +1713,41 @@
     },
     {
       "date": "2026-12-04",
-      "ads": 18903,
+      "ads": 21753,
       "admob": {
-        "USD": 8.25
+        "USD": 8.8
       },
       "admob_apps": {
-        "Second Act: Property Tycoon": 3.59,
-        "Crown & Coin: Idle Estate": 2.08,
+        "Second Act: Property Tycoon": 3.66,
+        "Crown & Coin: Idle Estate": 2.2,
         "FaceLapse: AI Face Age": 0.91,
+        "Abyss Lantern: Idle Deep RPG": 0.84,
         "Pocket Arcade: Mini Games": 0.64,
-        "Abyss Lantern: Idle Deep RPG": 0.56,
-        "Merge Railway: Train Makeover": 0.27,
+        "Merge Railway: Train Makeover": 0.35,
         "World Restaurant Tour": 0.12,
         "Cloud Guardians: Merge Defense": 0.03,
         "Seoul Subway - Live Metro Map": 0.02,
         "Drakewing: Dragon Sky Shooter": 0.02,
         "Plop Cat: Slide & Jigsaw": 0.01
       }
+    },
+    {
+      "date": "2026-12-05",
+      "ads": 79,
+      "admob": {
+        "USD": 0.08
+      },
+      "admob_apps": {
+        "Abyss Lantern: Idle Deep RPG": 0.06,
+        "Crown & Coin: Idle Estate": 0.01,
+        "Second Act: Property Tycoon": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-02T21:15:06+09:00",
-    "ads": "2026-12-04T23:32:59+09:00",
-    "admob": "2026-12-04T23:33:00+09:00",
+    "ads": "2026-12-05T00:32:54+09:00",
+    "admob": "2026-12-05T00:32:55+09:00",
     "iap_scanned": "2026-12-04"
   }
 }
