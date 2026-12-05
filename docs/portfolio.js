@@ -40,6 +40,8 @@
     if (a >= 1e4) return s + '₩' + (a / 1e4).toFixed(a >= 1e5 ? 0 : 1).replace(/\.0$/, '') + '만';
     return s + '₩' + nf(a);
   }
+  // 만 단위 소수 1자리 고정(₩12.3만) — 이번 달 매출 총합용(형 지시 2026-12-05)
+  const krw1 = n => (Math.abs(n) >= 1e4 && Math.abs(n) < 1e8 ? (n < 0 ? '−' : '') + '₩' + (Math.abs(n) / 1e4).toFixed(1) + '만' : krw(n));
   const won = n => (n < 0 ? '−' : '') + '₩' + nf(Math.abs(n));
   const pctf = (a, b) => (b > 0 ? (100 * a / b).toFixed(1) + '%' : '—');
   const mmdd = d => d.slice(5).replace('-', '/');
@@ -426,7 +428,7 @@
     const ydDau = sum(dauKs.map(a => M.apps[a.key].dau[yday])), ydNew = sum(dauKs.map(a => M.apps[a.key].new[yday]));
 
     $('#pf-tiles').innerHTML = [
-      tile('이번 달 매출', krw(monRev), `광고 ${krw(monAd)} · 인앱 ${krw(monIap)}${proj ? ` · 예상 ${krw(proj)}` : ''}`),
+      tile('이번 달 매출', krw1(monRev), `광고 ${krw(monAd)} · 인앱 ${krw(monIap)}${proj ? ` · 예상 ${krw(proj)}` : ''}`),
       // 이번 달 광고비·순익(형 지시 2026-12-03) — daily.json ads = Google Ads 계정 합계(원).
       // 순익 = 이번 달 매출(세금·수수료 뗀 실수령) − 광고비. 다른 비용 항목은 아직 없다.
       // 예상 순익 = 예상 매출 − (지난날 하루 평균 광고비 × 이달 일수).
