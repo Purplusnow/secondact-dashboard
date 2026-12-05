@@ -62,6 +62,7 @@ jobs:
       GCP_SA_FINDYOURTRUESELF: ${{ secrets.GCP_SA_FINDYOURTRUESELF }}
       GCP_SA_KNOTFALL: ${{ secrets.GCP_SA_KNOTFALL }}
       GCP_SA_POCKETPITWALL: ${{ secrets.GCP_SA_POCKETPITWALL }}
+      GCP_SA_ROOFTOPWEATHER: ${{ secrets.GCP_SA_ROOFTOPWEATHER }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
