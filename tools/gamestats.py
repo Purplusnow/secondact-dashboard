@@ -38,6 +38,9 @@ OUT = ROOT / "docs" / "data" / "gamestats.json"
 KST = timezone(timedelta(hours=9))
 DAYS = int(os.environ.get("GS_DAYS") or 30)
 COHORT_DAYS = int(os.environ.get("GS_COHORT_DAYS") or 30)
+# 형의 테스트 폰(갤럭시 S21) — 퍼널·도달률에서 뺀다(iap_apps.py TEST_MODELS 와 같은 값). 2026-12-05 윤슬여관
+# '결제 완료 1명'이 이 기기의 테스트 결제(11/24)였다.
+TEST_MODELS = ("SM-G991N",)
 MAX_GB = float(os.environ.get("MAX_GB") or 3)
 ONLY = {s for s in (os.environ.get("ONLY") or "").split(",") if s}
 TOP = 25
@@ -158,6 +161,7 @@ WITH ev AS (
          {''.join(', ' + c for c in cols)}
   FROM `{{p}}.{{ds}}.events_*`
   WHERE _TABLE_SUFFIX IN ({{suffixes}}) AND IFNULL(geo.country, '') != ''   -- 봇(국가 없음) 제외
+    AND IFNULL(device.mobile_model_name, '') NOT IN ({', '.join(q(m) for m in TEST_MODELS)})   -- 테스트 폰 제외
     AND event_name IN ({', '.join(q(e) for e in sorted(events | {'first_open'}))})
 ),
 base AS (SELECT DISTINCT u FROM ev WHERE coh)
