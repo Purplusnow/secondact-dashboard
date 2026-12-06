@@ -1752,13 +1752,13 @@
     },
     {
       "date": "2026-12-06",
-      "ads": 21108,
+      "ads": 21320,
       "admob": {
-        "USD": 9.45
+        "USD": 9.41
       },
       "admob_apps": {
         "Crown & Coin: Idle Estate": 6.22,
-        "Second Act: Property Tycoon": 1.33,
+        "Second Act: Property Tycoon": 1.29,
         "Abyss Lantern: Idle Deep RPG": 0.79,
         "Merge Railway: Train Makeover": 0.59,
         "World Restaurant Tour": 0.25,
@@ -1772,20 +1772,23 @@
     },
     {
       "date": "2026-12-07",
-      "ads": 102,
+      "ads": 790,
       "admob": {
-        "USD": 0.04
+        "USD": 0.14
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 0.02,
-        "Merge Railway: Train Makeover": 0.02
+        "Crown & Coin: Idle Estate": 0.08,
+        "Rainloop Sushi: Cozy Idle Shop": 0.02,
+        "Merge Railway: Train Makeover": 0.02,
+        "Second Act: Property Tycoon": 0.01,
+        "Abyss Lantern: Idle Deep RPG": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-02T21:15:06+09:00",
-    "ads": "2026-12-07T00:32:50+09:00",
-    "admob": "2026-12-07T00:49:32+09:00",
+    "ads": "2026-12-07T01:32:55+09:00",
+    "admob": "2026-12-07T01:32:55+09:00",
     "iap_scanned": "2026-12-07"
   }
 }
