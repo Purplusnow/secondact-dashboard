@@ -38,7 +38,10 @@ TEST_MODELS = ("SM-G991N",)
 # 주문번호 + 한국 유저인데 currency=USD 인 '결제' 100여 건(₩119,000 상품 연타)이 들어와 ₩64만으로 잡혔다 — 결제 위조 앱.
 GPA = re.compile(r"^GPA\.\d{4}-\d{4}-\d{4}-\d{5}(\.\.\d+)?$")
 SKU_PRICE = {"haedam_full": {"KRW": 8800, "USD": 6.99},
-             "haemu_full": {"KRW": 6600, "USD": 4.99}}
+             "haemu_full": {"KRW": 6600, "USD": 4.99},
+             # 앱마다 같은 sku 를 다른 값에 팔 수 있으니 흔한 이름은 '<앱키>:<sku>' 로 적는다(먼저 찾는다).
+             # 옥상 날씨 광고 제거: ₩2,500 티어(weather/tools/play_iap.py). USD 는 근사 — 첫 결제 12/07 일본 JPY 320.
+             "rooftopweather:remove_ads": {"KRW": 2500, "USD": 1.99}}
 # iap_purchase 대신 paywall_buy(result='ok') 로 결제를 남기는 앱 → 그 앱의 정식판 sku.
 # 해무사진관: 2026-11-26 유료 앱 → 무료+정식판 해금(haemu_full)으로 전환. 이벤트에 sku 가 없고 v1.3.0 부터 order_id 가 붙는다.
 PAYWALL_SKU = {"haemu": "haemu_full"}
@@ -95,7 +98,7 @@ def main() -> None:
                     got.setdefault(r["d"], {})[r["cur"]] = round(amt, 2) if amt % 1 else int(amt)
             # 표준 purchase 를 안 남기는 앱 — 자체 iap_purchase 이벤트. 앱(템플릿)마다 금액 키가 다르다:
             #   value+currency(Monet 템플릿: 월드 레스토랑·한붓길·자이로그리드) · micros+currency(빗물초밥·심연의 등불)
-            #   · won(꿀벌 건축가, 원화) · sku 만(해담하우스 → SKU_PRICE 정가)
+            #   · won(꿀벌 건축가, 원화) · sku 만(해담하우스·옥상 날씨 → SKU_PRICE 정가)
             #   · paywall_buy result=ok(해무사진관 — PAYWALL_SKU 정가, 웹 테스트 web=1 은 뺀다)
             pw = "TRUE" if k in PAYWALL_SKU else "FALSE"
             sql2 = f"""
@@ -129,9 +132,9 @@ def main() -> None:
                     cur, amt = r["cur"], r["micros"] / 1e6
                 elif r["won"]:
                     cur, amt = "KRW", float(r["won"])
-                elif (r["sku"] or PAYWALL_SKU.get(k)) in SKU_PRICE:
+                elif (f"{k}:{r['sku']}" in SKU_PRICE) or (r["sku"] or PAYWALL_SKU.get(k)) in SKU_PRICE:
                     cur = "KRW" if r["kr"] else "USD"
-                    amt = SKU_PRICE[r["sku"] or PAYWALL_SKU[k]][cur]
+                    amt = (SKU_PRICE.get(f"{k}:{r['sku']}") or SKU_PRICE[r["sku"] or PAYWALL_SKU[k]])[cur]
                 else:
                     print(f"::warning::{k} iap_purchase 금액 모름: {r['sku']}")
                     continue
