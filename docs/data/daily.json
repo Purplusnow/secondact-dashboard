@@ -1792,13 +1792,13 @@
     },
     {
       "date": "2026-12-08",
-      "ads": 7747,
+      "ads": 8586,
       "admob": {
-        "USD": 9.43
+        "USD": 9.96
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 3.95,
-        "Second Act: Property Tycoon": 2.67,
+        "Crown & Coin: Idle Estate": 4.03,
+        "Second Act: Property Tycoon": 3.12,
         "Abyss Lantern: Idle Deep RPG": 2.35,
         "Seoul Subway - Live Metro Map": 0.18,
         "FaceLapse: AI Face Age": 0.14,
@@ -1808,12 +1808,16 @@
         "Aurorate: Currency Converter": 0.01,
         "Rooftop Weather: Live Sky": 0.01
       }
+    },
+    {
+      "date": "2026-12-09",
+      "ads": 242
     }
   ],
   "synced": {
     "iap": "2026-12-02T21:15:06+09:00",
-    "ads": "2026-12-08T23:32:48+09:00",
-    "admob": "2026-12-09T00:06:15+09:00",
+    "ads": "2026-12-09T00:32:59+09:00",
+    "admob": "2026-12-09T00:33:00+09:00",
     "iap_scanned": "2026-12-09"
   }
 }
