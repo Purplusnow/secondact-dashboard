@@ -6701,13 +6701,13 @@
     "clicks": 140,
     "conv": 10.0,
     "cost": 2671,
-    "impr": 674
+    "impr": 672
    },
    "KR": {
     "clicks": 338,
-    "conv": 26.0,
+    "conv": 27.0,
     "cost": 12487,
-    "impr": 4374
+    "impr": 4377
    },
    "PH": {
     "clicks": 326,
@@ -6719,19 +6719,19 @@
     "clicks": 98,
     "conv": 19.0,
     "cost": 2654,
-    "impr": 437
+    "impr": 436
    },
    "US": {
     "clicks": 83,
     "conv": 3.0,
     "cost": 2673,
-    "impr": 382
+    "impr": 386
    },
    "VN": {
     "clicks": 379,
-    "conv": 58.0,
+    "conv": 59.0,
     "cost": 2567,
-    "impr": 1828
+    "impr": 1824
    }
   },
   "2026-12-10": {
@@ -6739,51 +6739,63 @@
     "clicks": 1,
     "conv": 0.0,
     "cost": 0,
-    "impr": 4
+    "impr": 3
    },
    "DE": {
-    "clicks": 84,
-    "conv": 7.0,
-    "cost": 1816,
-    "impr": 840
+    "clicks": 91,
+    "conv": 9.0,
+    "cost": 2010,
+    "impr": 924
    },
    "JP": {
-    "clicks": 60,
-    "conv": 0.0,
-    "cost": 769,
-    "impr": 364
+    "clicks": 71,
+    "conv": 1.0,
+    "cost": 861,
+    "impr": 466
    },
    "KR": {
-    "clicks": 40,
+    "clicks": 45,
     "conv": 1.0,
-    "cost": 1411,
-    "impr": 908
+    "cost": 1643,
+    "impr": 1167
+   },
+   "PE": {
+    "clicks": 1,
+    "conv": 0.0,
+    "cost": 2,
+    "impr": 3
    },
    "PH": {
-    "clicks": 310,
-    "conv": 6.0,
-    "cost": 1321,
-    "impr": 3052
+    "clicks": 363,
+    "conv": 9.0,
+    "cost": 1526,
+    "impr": 3751
+   },
+   "TH": {
+    "clicks": 2,
+    "conv": 1.0,
+    "cost": 35,
+    "impr": 17
    },
    "TW": {
-    "clicks": 53,
-    "conv": 2.0,
-    "cost": 855,
-    "impr": 316
+    "clicks": 65,
+    "conv": 4.0,
+    "cost": 1067,
+    "impr": 428
    },
    "US": {
-    "clicks": 64,
+    "clicks": 72,
     "conv": 3.0,
-    "cost": 1143,
-    "impr": 343
+    "cost": 1257,
+    "impr": 432
    },
    "VN": {
-    "clicks": 314,
-    "conv": 30.0,
-    "cost": 1413,
-    "impr": 2027
+    "clicks": 358,
+    "conv": 35.0,
+    "cost": 1602,
+    "impr": 2544
    }
   }
  },
- "updated": "2026-12-10T09:32:49+09:00"
+ "updated": "2026-12-10T10:32:55+09:00"
 }

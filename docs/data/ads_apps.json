@@ -1023,19 +1023,22 @@
      "HaedamHouse_VN_AOS_Live",
      "HaedamHouse_DE_AOS_Live"
     ],
-    "conv": 138.0,
+    "conv": 140.0,
     "cost": 26440
    }
   },
   "2026-12-10": {
    "com.purplusnow.crowncoin": {
     "campaigns": [
+     "CrownCoin_JP_AOS_Live",
      "CrownCoin_TW_AOS_Live",
+     "CrownCoin_TH_AOS_Live",
+     "CrownCoin_Low_AOS_Live",
      "CrownCoin_US_AOS_Live",
      "CrownCoin_CO_AOS_Live"
     ],
-    "conv": 0.0,
-    "cost": 12
+    "conv": 1.0,
+    "cost": 79
    },
    "com.purplusnow.haedamhouse": {
     "campaigns": [
@@ -1047,10 +1050,10 @@
      "HaedamHouse_VN_AOS_Live",
      "HaedamHouse_DE_AOS_Live"
     ],
-    "conv": 49.0,
-    "cost": 8716
+    "conv": 62.0,
+    "cost": 9907
    }
   }
  },
- "updated": "2026-12-10T09:32:49+09:00"
+ "updated": "2026-12-10T10:32:55+09:00"
 }
