@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -1835,14 +1835,14 @@
     },
     {
       "date": "2026-12-10",
-      "ads": 38460,
+      "ads": 40856,
       "admob": {
-        "USD": 10.09
+        "USD": 10.13
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 4.42,
+        "Crown & Coin: Idle Estate": 4.43,
         "Abyss Lantern: Idle Deep RPG": 3.12,
-        "Second Act: Property Tycoon": 1.73,
+        "Second Act: Property Tycoon": 1.76,
         "Cloud Guardians: Merge Defense": 0.39,
         "Spike Star": 0.17,
         "Merge Railway: Train Makeover": 0.09,
@@ -1857,12 +1857,16 @@
         "BRL": 10.99
       },
       "iap_src": "ga4"
+    },
+    {
+      "date": "2026-12-11",
+      "ads": 417
     }
   ],
   "synced": {
     "iap": "2026-12-10T10:04:36+09:00",
-    "ads": "2026-12-10T23:32:58+09:00",
-    "admob": "2026-12-10T23:56:53+09:00",
+    "ads": "2026-12-11T00:32:54+09:00",
+    "admob": "2026-12-11T00:32:55+09:00",
     "iap_scanned": "2026-12-10"
   }
 }
