@@ -1835,7 +1835,7 @@
     },
     {
       "date": "2026-12-10",
-      "ads": 40856,
+      "ads": 41041,
       "admob": {
         "USD": 10.13
       },
@@ -1860,13 +1860,23 @@
     },
     {
       "date": "2026-12-11",
-      "ads": 417
+      "ads": 3787,
+      "admob": {
+        "USD": 0.18
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.06,
+        "Merge Railway: Train Makeover": 0.06,
+        "Second Act: Property Tycoon": 0.03,
+        "Abyss Lantern: Idle Deep RPG": 0.02,
+        "Spike Star": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-10T10:04:36+09:00",
-    "ads": "2026-12-11T00:32:54+09:00",
-    "admob": "2026-12-11T00:32:55+09:00",
+    "ads": "2026-12-11T01:32:51+09:00",
+    "admob": "2026-12-11T01:32:52+09:00",
     "iap_scanned": "2026-12-10"
   }
 }
