@@ -6,6 +6,8 @@
 
 위젯 종류
   funnel    steps:[{label, event, param?, value?}]  — 최근 COHORT_DAYS 일 신규 유저 중 각 단계를 한 사람
+            by_country:true 면 국가별로도 센다(by_country:{국가:{base, users[]}}). 유저 국가는 first_open 의
+            geo.country(없으면 아무 이벤트) 하나로 고정한다 — 단계마다 국가가 바뀌어 퍼널이 뒤집히지 않게.
   levels    start:{event}, clear:{event, param?, value?}, fail:{…}?, level_param, max_level
             — 레벨별 시작 유저·클리어 유저·실패 횟수·시도/인, 그리고 '최고 도달 레벨' 분포(도달률 곡선)
   breakdown event, param, (num:true 면 값을 숫자로) — 값별 횟수·유저 상위 N
@@ -82,6 +84,7 @@ def build(spec: dict) -> tuple[str, list[str]]:
     """스펙 → (SELECT … UNION ALL …, 필요한 이벤트 목록). 결과 모양은 위젯 공통:
        (w 위젯ID, k 문자열키, l 정수키, n1, n2, n3)"""
     events, params, nums, dims = set(), set(), set(), set()
+    by_cc = any(w["type"] == "funnel" and w.get("by_country") for w in spec["widgets"])
     for w in spec["widgets"]:
         t = w["type"]
         if t == "funnel":
@@ -126,6 +129,11 @@ def build(spec: dict) -> tuple[str, list[str]]:
             for j, s in enumerate(w["steps"]):
                 parts.append(f"SELECT {wid}, NULL, {j}, COUNT(DISTINCT u), NULL, NULL FROM ev WHERE coh AND {cond(s)}")
             parts.append(f"SELECT {wid}, '_base', -1, COUNT(DISTINCT u), NULL, NULL FROM base")
+            if w.get("by_country"):
+                for j, s in enumerate(w["steps"]):
+                    parts.append(f"""SELECT {wid}, CONCAT('c|', ucc), {j}, COUNT(DISTINCT u), NULL, NULL
+                      FROM ev JOIN uc USING (u) WHERE coh AND {cond(s)} GROUP BY ucc""")
+                parts.append(f"SELECT {wid}, CONCAT('cb|', ucc), -1, COUNT(*), NULL, NULL FROM uc GROUP BY ucc")
         elif t == "levels":
             lp, mx = f"n_{w['level_param']}", int(w.get("max_level", 100))
             fail = cond(w["fail"]) if w.get("fail") else "FALSE"
@@ -157,7 +165,8 @@ def build(spec: dict) -> tuple[str, list[str]]:
     head = f"""
 WITH ev AS (
   SELECT user_pseudo_id AS u, event_name AS e,
-         DATE(TIMESTAMP_MICROS(user_first_touch_timestamp), 'Asia/Seoul') >= @cstart AS coh
+         DATE(TIMESTAMP_MICROS(user_first_touch_timestamp), 'Asia/Seoul') >= @cstart AS coh,
+         geo.country AS cc
          {''.join(', ' + c for c in cols)}
   FROM `{{p}}.{{ds}}.events_*`
   WHERE _TABLE_SUFFIX IN ({{suffixes}}) AND IFNULL(geo.country, '') != ''   -- 봇(국가 없음) 제외
@@ -165,7 +174,9 @@ WITH ev AS (
     AND event_name IN ({', '.join(q(e) for e in sorted(events | {'first_open'}))})
 ),
 base AS (SELECT DISTINCT u FROM ev WHERE coh)
-"""
+""" + (""",
+uc AS (SELECT u, ARRAY_AGG(cc ORDER BY IF(e = 'first_open', 0, 1) LIMIT 1)[OFFSET(0)] AS ucc FROM ev WHERE coh GROUP BY u)
+""" if by_cc else "")
     return head + sel, sorted(events)
 
 
@@ -179,9 +190,18 @@ def shape(spec: dict, rows: list) -> list[dict]:
         o = {k: v for k, v in w.items() if k not in ("steps",)}
         if w["type"] == "funnel":
             base = next((r["n1"] for r in rs if r["k"] == "_base"), 0)
-            cnt = {r["l"]: r["n1"] for r in rs if r["k"] != "_base"}
+            cnt = {r["l"]: r["n1"] for r in rs if r["k"] is None}
             o["base"] = base
             o["steps"] = [{"label": s["label"], "users": cnt.get(j, 0)} for j, s in enumerate(w["steps"])]
+            if w.get("by_country"):
+                bc = {}
+                for r in rs:
+                    if r["k"] and r["k"].startswith("cb|"):
+                        bc.setdefault(r["k"][3:], {"base": 0, "users": [0] * len(w["steps"])})["base"] = r["n1"]
+                for r in rs:
+                    if r["k"] and r["k"].startswith("c|"):
+                        bc.setdefault(r["k"][2:], {"base": 0, "users": [0] * len(w["steps"])})["users"][r["l"]] = r["n1"]
+                o["by_country"] = dict(sorted(bc.items(), key=lambda kv: -kv[1]["base"]))
         elif w["type"] == "levels":
             lv = {r["l"]: r for r in rs if r["k"] == "lv"}
             att = {r["l"]: r["n1"] for r in rs if r["k"] == "att"}

@@ -867,15 +867,41 @@
       <div class="pf-fbar-track"><div class="pf-fbar-fill" style="width:${Math.min(100, p * 100).toFixed(1)}%"></div></div></div>`;
   };
 
+  const CC_KO = { 'South Korea': '한국', 'Japan': '일본', 'United States': '미국', 'Taiwan': '대만', 'Philippines': '필리핀',
+    'Vietnam': '베트남', 'Germany': '독일', 'Italy': '이탈리아', 'Thailand': '태국', 'Indonesia': '인도네시아', 'Brazil': '브라질',
+    'Hong Kong': '홍콩', 'Malaysia': '말레이시아', 'Singapore': '싱가포르', 'United Kingdom': '영국', 'France': '프랑스',
+    'Canada': '캐나다', 'Australia': '호주', 'India': '인도', 'China': '중국', 'Mexico': '멕시코', 'Spain': '스페인', 'Türkiye': '튀르키예' };
   const WIDGET = {
     funnel(el, w) {
-      let prev = null;
-      el.innerHTML = (w.base ? '' : '<p class="card-sub">이 기간 신규 유저가 없습니다.</p>') + w.steps.map(s => {
-        const drop = prev && prev > 0 ? 1 - s.users / prev : 0;
-        const note = prev != null && drop > 0.15 ? ` <span class="pf-drop">−${(drop * 100).toFixed(0)}%</span>` : '';
-        prev = s.users;
-        return bar(s.label, s.users, w.base, note);
-      }).join('') + `<p class="pf-muted">기준: 신규 ${nf(w.base)}명. 빨간 숫자는 앞 단계 대비 15% 넘게 빠진 곳.</p>`;
+      /* 국가 필터(스펙 by_country) — 신규 5명 이상 국가만 버튼, 나머지는 '기타'로 묶는다. 선택은 퍼널끼리 공유. */
+      const bc = w.by_country, MIN = 5;
+      const opts = [];
+      if (bc) {
+        const big = Object.entries(bc).filter(([, v]) => v.base >= MIN), small = Object.entries(bc).filter(([, v]) => v.base < MIN);
+        big.forEach(([c, v]) => opts.push({ key: c, label: CC_KO[c] || c, base: v.base, users: v.users }));
+        if (small.length) opts.push({ key: '_etc', label: '기타', base: sum(small.map(([, v]) => v.base)),
+          users: w.steps.map((_, j) => sum(small.map(([, v]) => v.users[j] || 0))) });
+      }
+      const draw = () => {
+        const o = opts.find(x => x.key === S.funnelCC);
+        const base = o ? o.base : w.base, users = o ? o.users : w.steps.map(s => s.users);
+        let prev = null;
+        const chips = opts.length ? `<div class="tabs pf-cc">${[{ key: '', label: '전체', base: w.base }, ...opts].map(x =>
+          `<button type="button" class="tab${(o ? o.key : '') === x.key ? ' is-on' : ''}" data-cc="${esc(x.key)}">${esc(x.label)} <span class="pf-muted">${nf(x.base)}</span></button>`).join('')}</div>` : '';
+        el.innerHTML = chips + (base ? '' : '<p class="card-sub">이 기간 신규 유저가 없습니다.</p>') + w.steps.map((s, j) => {
+          const n = users[j] || 0;
+          const drop = prev && prev > 0 ? 1 - n / prev : 0;
+          const note = prev != null && drop > 0.15 ? ` <span class="pf-drop">−${(drop * 100).toFixed(0)}%</span>` : '';
+          prev = n;
+          return bar(s.label, n, base, note);
+        }).join('') + `<p class="pf-muted">기준: ${o ? esc(o.label) + ' ' : ''}신규 ${nf(base)}명. 빨간 숫자는 앞 단계 대비 15% 넘게 빠진 곳.${o && base < 30 ? ' 표본이 작아 비율이 크게 흔들립니다.' : ''}${opts.length ? ' 국가는 첫 실행 때 위치 기준.' : ''}</p>`;
+        el.querySelectorAll('[data-cc]').forEach(btn => btn.addEventListener('click', () => {
+          S.funnelCC = btn.dataset.cc;
+          document.querySelectorAll('[data-funnel-cc]').forEach(x => x._draw && x._draw());
+        }));
+      };
+      if (opts.length) { el.dataset.funnelCc = '1'; el._draw = draw; }
+      draw();
     },
     levels(el, w) {
       const rows = w.rows || [];
