@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-10T10:04:36+09:00",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -1849,11 +1849,15 @@
         "Merge Railway: Train Makeover": 0.02,
         "FaceLapse: AI Face Age": 0.01,
         "Pocket Pitwall: Racing Manager": 0.01
-      }
+      },
+      "iap": {
+        "BRL": 10.99
+      },
+      "iap_src": "ga4"
     }
   ],
   "synced": {
-    "iap": "2026-12-09T19:56:39+09:00",
+    "iap": "2026-12-10T10:04:36+09:00",
     "ads": "2026-12-10T09:32:49+09:00",
     "admob": "2026-12-10T10:03:07+09:00",
     "iap_scanned": "2026-12-10"
