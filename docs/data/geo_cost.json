@@ -6695,7 +6695,7 @@
     "clicks": 39,
     "conv": 5.0,
     "cost": 856,
-    "impr": 207
+    "impr": 211
    },
    "JP": {
     "clicks": 140,
@@ -6707,19 +6707,19 @@
     "clicks": 340,
     "conv": 28.0,
     "cost": 12547,
-    "impr": 4377
+    "impr": 4379
    },
    "PH": {
     "clicks": 327,
     "conv": 20.0,
     "cost": 2551,
-    "impr": 2180
+    "impr": 2179
    },
    "TW": {
     "clicks": 98,
     "conv": 19.0,
     "cost": 2654,
-    "impr": 435
+    "impr": 440
    },
    "US": {
     "clicks": 83,
@@ -6729,71 +6729,77 @@
    },
    "VN": {
     "clicks": 379,
-    "conv": 60.0,
+    "conv": 61.0,
     "cost": 2567,
-    "impr": 1825
+    "impr": 1823
    }
   },
   "2026-12-10": {
    "AR": {
-    "clicks": 30,
-    "conv": 1.0,
-    "cost": 295,
-    "impr": 363
+    "clicks": 33,
+    "conv": 2.0,
+    "cost": 315,
+    "impr": 467
+   },
+   "AU": {
+    "clicks": 3,
+    "conv": 0.0,
+    "cost": 47,
+    "impr": 48
    },
    "BR": {
-    "clicks": 23,
+    "clicks": 29,
     "conv": 2.0,
-    "cost": 205,
-    "impr": 356
+    "cost": 278,
+    "impr": 478
    },
    "CL": {
     "clicks": 15,
     "conv": 2.0,
     "cost": 204,
-    "impr": 94
+    "impr": 112
    },
    "CO": {
     "clicks": 7,
     "conv": 0.0,
     "cost": 37,
-    "impr": 89
+    "impr": 92
    },
    "DE": {
-    "clicks": 101,
+    "clicks": 106,
     "conv": 10.0,
-    "cost": 2195,
-    "impr": 988
+    "cost": 2249,
+    "impr": 1109
    },
    "GB": {
-    "clicks": 2,
+    "clicks": 4,
     "conv": 0.0,
-    "cost": 10,
-    "impr": 7
+    "cost": 74,
+    "impr": 59
    },
    "ID": {
-    "clicks": 48,
-    "conv": 3.0,
-    "cost": 204,
-    "impr": 431
+    "clicks": 70,
+    "conv": 4.0,
+    "cost": 304,
+    "impr": 687
    },
    "IN": {
-    "clicks": 1,
+    "clicks": 4,
     "conv": 0.0,
-    "cost": 2,
-    "impr": 13
+    "cost": 3,
+    "impr": 29
    },
    "IT": {
-    "clicks": 1,
+    "clicks": 6,
     "conv": 0.0,
-    "cost": 1,
-    "impr": 7
+    "cost": 77,
+    "impr": 121
    },
    "JP": {
-    "clicks": 184,
-    "conv": 6.0,
-    "cost": 2713,
-    "impr": 1210
+    "clicks": 209,
+    "conv": 7.0,
+    "cost": 3046,
+    "impr": 1579
    },
    "KE": {
     "clicks": 1,
@@ -6802,72 +6808,78 @@
     "impr": 3
    },
    "KR": {
-    "clicks": 128,
-    "conv": 9.0,
-    "cost": 4704,
-    "impr": 2445
+    "clicks": 165,
+    "conv": 10.0,
+    "cost": 6139,
+    "impr": 3482
    },
    "MM": {
-    "clicks": 1,
-    "conv": 0.0,
-    "cost": 1,
-    "impr": 3
-   },
-   "MX": {
-    "clicks": 15,
-    "conv": 0.0,
-    "cost": 158,
-    "impr": 174
-   },
-   "PE": {
     "clicks": 2,
     "conv": 0.0,
-    "cost": 3,
-    "impr": 53
+    "cost": 1,
+    "impr": 10
+   },
+   "MX": {
+    "clicks": 23,
+    "conv": 0.0,
+    "cost": 219,
+    "impr": 298
+   },
+   "NZ": {
+    "clicks": 1,
+    "conv": 0.0,
+    "cost": 46,
+    "impr": 18
+   },
+   "PE": {
+    "clicks": 3,
+    "conv": 0.0,
+    "cost": 16,
+    "impr": 71
    },
    "PH": {
-    "clicks": 582,
-    "conv": 24.0,
-    "cost": 2154,
-    "impr": 5058
+    "clicks": 646,
+    "conv": 30.0,
+    "cost": 2355,
+    "impr": 5844
    },
    "PK": {
     "clicks": 2,
     "conv": 1.0,
     "cost": 8,
-    "impr": 7
+    "impr": 13
    },
    "TH": {
-    "clicks": 69,
+    "clicks": 81,
     "conv": 4.0,
-    "cost": 736,
-    "impr": 674
+    "cost": 796,
+    "impr": 822
    },
    "TW": {
-    "clicks": 134,
-    "conv": 7.0,
-    "cost": 2492,
-    "impr": 808
+    "clicks": 155,
+    "conv": 10.0,
+    "cost": 2733,
+    "impr": 1035
    },
    "UG": {
     "clicks": 2,
     "conv": 0.0,
     "cost": 2,
-    "impr": 6
+    "impr": 3
    },
    "US": {
-    "clicks": 128,
-    "conv": 6.0,
-    "cost": 2704,
-    "impr": 640
+    "clicks": 139,
+    "conv": 9.0,
+    "cost": 2854,
+    "impr": 734
    },
    "VN": {
-    "clicks": 596,
-    "conv": 55.0,
-    "cost": 2474,
-    "impr": 3732
+    "clicks": 659,
+    "conv": 59.0,
+    "cost": 2657,
+    "impr": 4583
    }
   }
  },
- "updated": "2026-12-10T17:32:51+09:00"
+ "updated": "2026-12-10T18:32:50+09:00"
 }
