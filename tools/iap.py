@@ -37,6 +37,9 @@ PROJECT = os.environ.get("BQ_PROJECT", "second-act-life")
 DATASET = os.environ.get("BQ_DATASET", "analytics_544010325")
 LOCATION = os.environ.get("BQ_LOCATION", "asia-northeast3")
 TABLE = f"`{PROJECT}.{DATASET}.events_*`"
+# 형의 테스트 폰(갤럭시 S21) 결제는 매출에서 뺀다 — iap_apps.py·gamestats.py TEST_MODELS 와 같은 값.
+# 2026-12-12 결제 수정 v982 를 이 폰으로 확인한 ₩3,300 이 인생 2막 매출로 잡혀서 넣음.
+TEST_MODELS = ("SM-G991N",)
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "data", "daily.json")
 MIN_DAYS = 3    # 늦게 확정되는 날을 다시 훑는 최소 창
 MAX_DAYS = 60   # 자동 창의 상한 — 이보다 길게 비었으면 IAP_DAYS 로 직접 지정한다
@@ -90,6 +93,7 @@ def fetch(suffixes: list[str]) -> dict[str, dict[str, float]]:
         FROM {TABLE}
         WHERE _TABLE_SUFFIX IN ({lst}) AND event_name IN ('purchase', 'in_app_purchase')
           AND IFNULL(geo.country, '') != ''
+          AND IFNULL(device.mobile_model_name, '') NOT IN ({", ".join(repr(m) for m in TEST_MODELS)})
       ),
       game AS (SELECT DISTINCT d, u, pid FROM ev WHERE e = 'purchase')
       SELECT d, cur, SUM(amt) AS amt, COUNTIF(src = 'auto') AS auto_n
