@@ -151,10 +151,22 @@ def main() -> None:
 
     days = scan_days(doc)
     print(f"수집 창: 최근 {days}일")
-    got = fetch(pick_suffixes(days))
+    sfx = pick_suffixes(days)
+    got = fetch(sfx)
     today = datetime.now(KST).date().isoformat()
 
     changed = []
+    # 훑은 날인데 결과가 없으면(테스트 결제를 빼서 0 이 된 날 등) 예전 GA4 값을 지운다.
+    # 안 지우면 그 날의 옛 값이 영영 남는다(2026-12-12 테스트 폰 ₩3,300). KST 날짜가 GA4
+    # 테이블 날짜와 하루 어긋날 수 있어, 그 날과 전날 테이블을 둘 다 읽은 날만 지운다.
+    seen = {s.removeprefix("intraday_") for s in sfx}
+    for date, row in by_date.items():
+        d = datetime.fromisoformat(date).date()
+        full = d.strftime("%Y%m%d") in seen and (d - timedelta(days=1)).strftime("%Y%m%d") in seen
+        if full and date not in got and row.get("iap_src") == "ga4" and row.get("iap"):
+            row.pop("iap", None)
+            row.pop("iap_src", None)
+            changed.append(f"{date} 비움")
     for date, iap in sorted(got.items()):
         row = by_date.get(date)
         if row is None:

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-12T12:12:52+09:00",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -1894,15 +1894,11 @@
         "Seoul Subway - Live Metro Map": 0.02,
         "Merge Railway: Train Makeover": 0.02,
         "FaceLapse: AI Face Age": 0.01
-      },
-      "iap": {
-        "KRW": 3300
-      },
-      "iap_src": "ga4"
+      }
     }
   ],
   "synced": {
-    "iap": "2026-12-12T09:40:15+09:00",
+    "iap": "2026-12-12T12:12:52+09:00",
     "ads": "2026-12-12T11:32:49+09:00",
     "admob": "2026-12-12T12:12:20+09:00",
     "iap_scanned": "2026-12-12"
