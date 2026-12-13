@@ -7369,77 +7369,101 @@
     "clicks": 2,
     "conv": 0.0,
     "cost": 107,
-    "impr": 29
+    "impr": 28
    },
    "CA": {
     "clicks": 22,
     "conv": 3.0,
     "cost": 1191,
-    "impr": 334
+    "impr": 308
    },
    "DE": {
     "clicks": 42,
     "conv": 3.0,
     "cost": 916,
-    "impr": 375
+    "impr": 364
    },
    "GB": {
     "clicks": 27,
-    "conv": 2.0,
+    "conv": 3.0,
     "cost": 909,
-    "impr": 211
+    "impr": 208
    },
    "JP": {
-    "clicks": 242,
-    "conv": 19.0,
-    "cost": 4870,
-    "impr": 2064
+    "clicks": 245,
+    "conv": 20.0,
+    "cost": 4944,
+    "impr": 1736
    },
    "KR": {
-    "clicks": 133,
-    "conv": 9.0,
-    "cost": 4794,
-    "impr": 1835
+    "clicks": 134,
+    "conv": 11.0,
+    "cost": 4806,
+    "impr": 1564
    },
    "TW": {
-    "clicks": 55,
+    "clicks": 57,
     "conv": 7.0,
-    "cost": 2233,
-    "impr": 739
+    "cost": 2273,
+    "impr": 623
    },
    "US": {
-    "clicks": 116,
+    "clicks": 117,
     "conv": 12.0,
-    "cost": 4427,
-    "impr": 1057
+    "cost": 4513,
+    "impr": 1000
    }
   },
   "2026-12-14": {
-   "JP": {
-    "clicks": 3,
-    "conv": 0.0,
-    "cost": 52,
-    "impr": 53
-   },
-   "KR": {
-    "clicks": 1,
-    "conv": 0.0,
-    "cost": 50,
-    "impr": 48
-   },
-   "TW": {
+   "CA": {
     "clicks": 2,
     "conv": 0.0,
-    "cost": 21,
-    "impr": 26
+    "cost": 339,
+    "impr": 54
    },
-   "US": {
+   "DE": {
+    "clicks": 5,
+    "conv": 0.0,
+    "cost": 65,
+    "impr": 72
+   },
+   "GB": {
+    "clicks": 6,
+    "conv": 0.0,
+    "cost": 266,
+    "impr": 71
+   },
+   "IE": {
     "clicks": 1,
     "conv": 0.0,
-    "cost": 55,
-    "impr": 22
+    "cost": 14,
+    "impr": 4
+   },
+   "JP": {
+    "clicks": 27,
+    "conv": 0.0,
+    "cost": 392,
+    "impr": 422
+   },
+   "KR": {
+    "clicks": 17,
+    "conv": 0.0,
+    "cost": 861,
+    "impr": 337
+   },
+   "TW": {
+    "clicks": 11,
+    "conv": 0.0,
+    "cost": 251,
+    "impr": 172
+   },
+   "US": {
+    "clicks": 12,
+    "conv": 0.0,
+    "cost": 712,
+    "impr": 115
    }
   }
  },
- "updated": "2026-12-14T00:32:47+09:00"
+ "updated": "2026-12-14T01:32:48+09:00"
 }
