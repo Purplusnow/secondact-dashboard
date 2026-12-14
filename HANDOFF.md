@@ -141,7 +141,7 @@ git pull --rebase
   안 하면 배포 후 10분간 브라우저가 옛 파일을 쓴다(README 에도 있다).
 - **수집은 앱별 병렬(2026-12-02):** `common.py` `pmap`(스레드 8개, `WORKERS` 로 조절)을 `common`·`gamestats`·`iap_apps` 가 같이 쓴다. 병목은 데이터가 아니라 앱마다 1~2초짜리 BigQuery 왕복 5~6번이었다. `common` 워크플로 수집 단계 약 5분 → 1분 20초. 새 앱 스크립트를 만들면 루프를 `pmap` 으로.
 - **로컬 `gh`:** 2026-12-02 `gh auth login` + `gh auth setup-git` 으로 로컬 푸시가 된다. 워크플로 파일을 고친 커밋은 토큰에 `workflow` 범위가 있어야 푸시된다(`gh auth refresh -h github.com -s workflow` 로 붙임). **`gh secret set` 은 Claude 자동 모드에서 막힌다** — 형이 `!` 로 직접 친다.
-- **새 앱 BigQuery 붙이기 순서**(2026-12-02 3종 실측): ① Firebase › 프로젝트 설정 › 통합 › BigQuery 연결(서울 `asia-northeast3`, 무료 요금제면 '매일'만) ② GCP 서비스계정 `<앱>-bq` + 역할 3개(BigQuery 데이터 뷰어·BigQuery 작업 사용자·Cloud Datastore 뷰어) ③ JSON 키 → `~/dev/keystore/<앱>-bq.json`(600) ④ `gh secret set GCP_SA_<KEY>` ⑤ `gh workflow run common.yml -f days=30 -f only=<key>`. 새로 연결한 날엔 `no_dataset` 이고 다음 날부터 잡힌다.
+- **새 앱 BigQuery 붙이기 순서**(2026-12-02 3종 실측): ① Firebase › 프로젝트 설정 › 통합 › BigQuery 연결(서울 `asia-northeast3`, 무료 요금제면 '매일'만) ② GCP 서비스계정 `<앱>-bq` + 역할 3개(BigQuery 데이터 뷰어·BigQuery 작업 사용자·Cloud Datastore 뷰어) ③ JSON 키 → `~/dev/keystore/<앱>-bq.json`(600) ④ `gh secret set GCP_SA_<KEY>` ⑤ `gh workflow run common.yml -f days=30 -f only=<key>`. 새로 연결한 날엔 `no_dataset` 이고 다음 날부터 잡힌다. 2026-12-14: 스파이크 스타(`spikestar-26263`, 12/03부터 데이터)·퀼 앤 퀘스트(`quill-and-quest-5e8d8`, 이날 BigQuery 첫 연결 — 12/15부터) 같은 순서로 붙임. 이번엔 `gh secret set` 이 막히지 않았다.
 - **`git add -A` 금지** — 병렬 작업 중이면 남의 파일을 삼킨다. 파일을 지정하고 커밋 후 `--stat` 대조.
 - **커밋 신원은 전역 설정을 쓴다.** `-c user.email` 로 우회하지 말 것(pre-commit 훅이 막는다).
 - **수집 스크립트를 고쳐 푸시한 직후에 `gh workflow run` 하면 옛 커밋으로 돈다**(2026-11-12 실측 — 푸시 직후 디스패치가 한 단계 전 sha 를 잡았다). 몇 초 두고 돌리고, `gh run view <id> --json headSha` 로 확인.
