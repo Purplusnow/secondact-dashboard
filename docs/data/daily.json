@@ -1921,10 +1921,10 @@
       "date": "2026-12-14",
       "ads": 32600,
       "admob": {
-        "USD": 8.35
+        "USD": 8.38
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 5.35,
+        "Crown & Coin: Idle Estate": 5.38,
         "Abyss Lantern: Idle Deep RPG": 1.19,
         "Second Act: Property Tycoon": 0.81,
         "Pocket Pitwall: Racing Manager": 0.4,
@@ -1941,19 +1941,21 @@
     },
     {
       "date": "2026-12-15",
-      "ads": 48,
+      "ads": 1029,
       "admob": {
-        "USD": 0.01
+        "USD": 0.14
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 0.01
+        "Crown & Coin: Idle Estate": 0.12,
+        "Second Act: Property Tycoon": 0.01,
+        "Abyss Lantern: Idle Deep RPG": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-15T00:32:52+09:00",
-    "admob": "2026-12-15T00:32:53+09:00",
+    "ads": "2026-12-15T01:32:51+09:00",
+    "admob": "2026-12-15T01:32:52+09:00",
     "iap_scanned": "2026-12-14"
   }
 }
