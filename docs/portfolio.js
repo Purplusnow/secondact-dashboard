@@ -281,17 +281,24 @@
   const RET_KEY = 'pf-retmode';
   S.retMode = (() => { try { return localStorage.getItem(RET_KEY) === 'r' ? 'r' : 'd'; } catch { return 'd'; } })();
   const retName = () => (S.retMode === 'r' ? '롤링' : '클래식');
-  function retention(k, day, from, to) {
+  function retention(k, day, from, to, mustDay) {
     const c = commonOf(k);
     if (!c || !c.cohorts) return null;
-    const f = S.retMode + day;
+    const f = S.retMode + day, g = mustDay ? S.retMode + mustDay : null;
     let b = 0, n = 0;
     for (const x of c.cohorts) {
-      if (x.date < from || x.date > to || x[f] == null) continue;
+      if (x.date < from || x.date > to || x[f] == null || (g && x[g] == null)) continue;
       b += x.base; n += x[f];
     }
     return b ? { pct: n / b, base: b } : null;
   }
+  /* D1 창(형 지시 2026-12-16): 클래식은 최근 2주 코호트(2~15일 전 가입), 롤링은 D7 과 같은 코호트(8~37일 전 가입).
+   * 롤링은 시간이 지나며 차오르는 값이라, 창이 다르면 덜 찬 D1 이 다 찬 D7 보다 낮게 보이는 역전이 생긴다.
+   * 같은 코호트면 롤링 D1 ≥ 롤링 D7 이 항상 성립. */
+  const retD1 = (k, today) => (S.retMode === 'r'
+    ? retention(k, 1, addDays(today, -37), addDays(today, -8), 7)   // D7 이 아직 안 익은 코호트는 D1 에서도 뺀다
+    : retention(k, 1, addDays(today, -15), addDays(today, -2)));
+  const d1WinText = () => (S.retMode === 'r' ? 'D7 과 같은 코호트(8~37일 전 가입)' : '최근 2주 코호트');
   const pct1 = x => (x ? (x.pct * 100).toFixed(1) + '%' : '—');
   const retCell = x => `<td title="${x ? retName() + ' · 코호트 ' + nf(x.base) + '명' : ''}">${pct1(x)}</td>`;
 
@@ -456,7 +463,7 @@
       const r30 = sum(d30.map(d => rev(a.key, d)));
       return { a, A, c, r30, ad30: sum(d30.map(d => A.ad[d] || 0)), iap30: sum(d30.map(d => A.iap[d] || 0)),
                dau: A.dau[yday], new7: c && c.daily ? sum(d7.map(d => A.new[d])) : null,
-               d1: retention(a.key, 1, addDays(today, -15), addDays(today, -2)),
+               d1: retD1(a.key, today),
                d7r: retention(a.key, 7, addDays(today, -37), addDays(today, -8)),
                trend: d30.map(d => rev(a.key, d)) };
     }).sort((x, y) => y.r30 - x.r30 || (y.dau || 0) - (x.dau || 0));
@@ -618,9 +625,9 @@
     // 단, Firebase 미연동 앱(project 없음)은 그릴 게 없으니 맨 뒤로(형 지시 2026-11-16)
     const order = [...S.apps.filter(a => a.project), ...S.apps.filter(a => !a.project)].map(a => a.key);
     const today = kstDate(0);
-    // 리텐션 — 앱별 현황 표와 같은 창(D1: 최근 2주 코호트, D7: 익은 최근 4주 코호트, 가중 평균)
+    // 리텐션 — 앱별 현황 표와 같은 창(D1: 클래식은 최근 2주 코호트·롤링은 D7 과 같은 코호트, D7: 익은 최근 4주 코호트, 가중 평균)
     const retLine = k => {
-      const r1 = retention(k, 1, addDays(today, -15), addDays(today, -2)), r7 = retention(k, 7, addDays(today, -37), addDays(today, -8));
+      const r1 = retD1(k, today), r7 = retention(k, 7, addDays(today, -37), addDays(today, -8));
       const f = (n, r) => `<span title="${r ? retName() + ' · 코호트 ' + nf(r.base) + '명' : '코호트 없음'}">D${n} <b>${pct1(r)}</b></span>`;
       return `<div class="pf-mini-ret">${f(1, r1)}${f(7, r7)}</div>`;
     };
@@ -783,7 +790,7 @@
     const order = { bad: 0, ok: 1, good: 2, hold: 3, none: 4 };
     const rows = S.apps.map(a => { const f = funnelCheck(a.key), A = M.apps[a.key], c = commonOf(a.key);
       return { a, f, dau: A.dau[yday], new7: c && c.daily ? sum(d7.map(d => A.new[d] || 0)) : null,
-               d1: retention(a.key, 1, addDays(today, -15), addDays(today, -2)) }; })
+               d1: retD1(a.key, today) }; })
       .sort((x, y) => (order[x.f.level] - order[y.f.level]) || ((y.dau || 0) - (x.dau || 0)));
     const cnt = lv => rows.filter(r => r.f.level === lv).length;
     $('#pf-sum-sub').textContent = `문제 ${cnt('bad')} · 양호 ${cnt('ok')} · 좋음 ${cnt('good')} · 판단 보류 ${cnt('hold')} · 퍼널 없음 ${cnt('none')} — 줄을 누르면 그 앱 페이지`;
@@ -809,10 +816,10 @@
 
     const d30 = span(addDays(yday, -29), yday), d7 = span(addDays(yday, -6), yday);
     const r30 = sum(d30.map(d => rev(k, d))), dau30 = sum(d30.map(d => A.dau[d] || 0));
-    const d1 = retention(k, 1, addDays(today, -15), addDays(today, -2)), d7r = retention(k, 7, addDays(today, -37), addDays(today, -8));
+    const d1 = retD1(k, today), d7r = retention(k, 7, addDays(today, -37), addDays(today, -8));
     $('#pf-app-tiles').innerHTML = [
       tile('어제 DAU', A.dau[yday] != null ? nf(A.dau[yday]) + '명' : '—', c && c.daily ? `신규 7일 ${nf(sum(d7.map(d => A.new[d])))}명` : statusText(c)),
-      tile(`D1 · D7 (${retName()})`, `${pct1(d1)} · ${pct1(d7r)}`, d1 ? `최근 2주 코호트 ${nf(d1.base)}명 기준` : '코호트 없음'),
+      tile(`D1 · D7 (${retName()})`, `${pct1(d1)} · ${pct1(d7r)}`, d1 ? `D1 ${d1WinText()} ${nf(d1.base)}명 기준` : '코호트 없음'),
       tile('매출 30일', krw(r30), `광고 ${krw(sum(d30.map(d => A.ad[d] || 0)))} · 인앱 ${krw(sum(d30.map(d => A.iap[d] || 0)))}`),
       tile('ARPDAU 30일', dau30 ? won(r30 / dau30) : '—', dau30 ? `30일 누적 DAU ${nf(dau30)}` : '지표 없음'),
     ].join('');
