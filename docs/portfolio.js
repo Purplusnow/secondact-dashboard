@@ -60,6 +60,10 @@
    * '프로젝트 N'(목록 순서)으로 바꾼다. 다른 화면은 그대로. 보는 사람 브라우저에만 기억한다. */
   const MASK_KEY = 'pf-mask';
   S.mask = (() => { try { return localStorage.getItem(MASK_KEY) === '1'; } catch { return false; } })();
+  /* 앱별 DAU 정렬(형 지시 2026-12-16): '' = 앱 목록 순(기본) · 'dau' = 어제 DAU 많은 순(칸 제목 숫자) · 'd1' · 'd7' = 리텐션 높은 순(현재 클래식/롤링 기준).
+   * 값 없는 앱은 뒤로, 그 안에선 목록 순. 보는 사람 브라우저에만 기억. */
+  const DAUSORT_KEY = 'pf-dausort';
+  S.dauSort = (() => { try { const v = localStorage.getItem(DAUSORT_KEY); return ['dau', 'd1', 'd7'].includes(v) ? v : ''; } catch { return ''; } })();
   function applyMask() {
     const b = $('#pf-mask');
     if (!b) return;
@@ -623,8 +627,13 @@
     const has = k => days.some(d => M.apps[k].dau[d]);
     // 순서 = 앱 목록(apps.json) 순서 고정 — 자리가 안 바뀌게(형 지시 2026-11-12). 제목 숫자 = 어제 DAU
     // 단, Firebase 미연동 앱(project 없음)은 그릴 게 없으니 맨 뒤로(형 지시 2026-11-16)
-    const order = [...S.apps.filter(a => a.project), ...S.apps.filter(a => !a.project)].map(a => a.key);
+    let order = [...S.apps.filter(a => a.project), ...S.apps.filter(a => !a.project)].map(a => a.key);
     const today = kstDate(0);
+    if (S.dauSort) {
+      const val = k => { if (S.dauSort === 'dau') return M.apps[k].dau[yday] ?? -1; const r = S.dauSort === 'd1' ? retD1(k, today) : retention(k, 7, addDays(today, -37), addDays(today, -8)); return r ? r.pct : -1; };
+      const pos = new Map(order.map((k, i) => [k, i]));
+      order = [...order].sort((a, b) => (val(b) - val(a)) || (pos.get(a) - pos.get(b)));
+    }
     // 리텐션 — 앱별 현황 표와 같은 창(D1: 클래식은 최근 2주 코호트·롤링은 D7 과 같은 코호트, D7: 익은 최근 4주 코호트, 가중 평균)
     const retLine = k => {
       const r1 = retD1(k, today), r7 = retention(k, 7, addDays(today, -37), addDays(today, -8));
@@ -1047,6 +1056,14 @@
     syncRet();
     if (S.M) route();
   }));
+  const syncDauSort = () => document.querySelectorAll('#pf-dausort .tab').forEach(x => x.classList.toggle('is-on', x.dataset.sort === S.dauSort));
+  syncDauSort();
+  document.querySelectorAll('#pf-dausort .tab').forEach(b => b.addEventListener('click', () => {
+    S.dauSort = b.dataset.sort;
+    try { localStorage.setItem(DAUSORT_KEY, S.dauSort); } catch { /* 저장 막혀도 이번 화면엔 적용 */ }
+    syncDauSort();
+    if (S.M && S.top === 'all') renderDauGrid(span(addDays(kstDate(0), -(S.range - 1)), kstDate(0)));
+  }));
   $('#pf-mask').addEventListener('click', () => {
     S.mask = !S.mask;
     try { localStorage.setItem(MASK_KEY, S.mask ? '1' : '0'); } catch { /* 저장 막혀도 이번 화면엔 적용 */ }
@@ -1069,7 +1086,7 @@
       const html2canvas = await loadH2C();
       const bg = getComputedStyle(document.body).backgroundColor;
       const canvas = await html2canvas(card, { scale: 2, backgroundColor: bg, logging: false,
-        ignoreElements: el => el.id === 'pf-mask' || el.id === 'pf-dau-png' || el.classList.contains('pf-retmode') });
+        ignoreElements: el => el.id === 'pf-mask' || el.id === 'pf-dau-png' || el.classList.contains('pf-retmode') || el.id === 'pf-dausort' });
       const a = document.createElement('a');
       a.download = `dau-${kstDate(0)}${S.mask ? '-masked' : ''}.png`;
       a.href = canvas.toDataURL('image/png');
