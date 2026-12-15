@@ -1062,7 +1062,7 @@
       const html2canvas = await loadH2C();
       const bg = getComputedStyle(document.body).backgroundColor;
       const canvas = await html2canvas(card, { scale: 2, backgroundColor: bg, logging: false,
-        ignoreElements: el => el.id === 'pf-mask' || el.id === 'pf-dau-png' });
+        ignoreElements: el => el.id === 'pf-mask' || el.id === 'pf-dau-png' || el.classList.contains('pf-retmode') });
       const a = document.createElement('a');
       a.download = `dau-${kstDate(0)}${S.mask ? '-masked' : ''}.png`;
       a.href = canvas.toDataURL('image/png');
