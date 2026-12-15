@@ -60,7 +60,7 @@
    * '프로젝트 N'(목록 순서)으로 바꾼다. 다른 화면은 그대로. 보는 사람 브라우저에만 기억한다. */
   const MASK_KEY = 'pf-mask';
   S.mask = (() => { try { return localStorage.getItem(MASK_KEY) === '1'; } catch { return false; } })();
-  /* 앱별 DAU 정렬(형 지시 2026-12-16): '' = 앱 목록 순(기본) · 'dau' = 어제 DAU 많은 순(칸 제목 숫자) · 'd1' · 'd7' = 리텐션 높은 순(현재 클래식/롤링 기준).
+  /* 앱별 DAU 정렬(형 지시 2026-12-16): '' = 앱 목록 순(기본) · 'dau' = 기간 일평균 DAU 많은 순(칸 제목 숫자) · 'd1' · 'd7' = 리텐션 높은 순(현재 클래식/롤링 기준).
    * 값 없는 앱은 뒤로, 그 안에선 목록 순. 보는 사람 브라우저에만 기억. */
   const DAUSORT_KEY = 'pf-dausort';
   S.dauSort = (() => { try { const v = localStorage.getItem(DAUSORT_KEY); return ['dau', 'd1', 'd7'].includes(v) ? v : ''; } catch { return ''; } })();
@@ -629,8 +629,28 @@
     // 단, Firebase 미연동 앱(project 없음)은 그릴 게 없으니 맨 뒤로(형 지시 2026-11-16)
     let order = [...S.apps.filter(a => a.project), ...S.apps.filter(a => !a.project)].map(a => a.key);
     const today = kstDate(0);
+    /* 기간 평균 DAU(형 지시 2026-12-16) — 하루 1번 내보내기(스트리밍 없음) 앱은 어제 표가 아직 없어서 '어제'가 늘 비었다.
+     * 그래서 칸 제목·DAU순 정렬은 보이는 기간(S.range)의 일평균으로 한다.
+     * 앱마다 '확정된 마지막 날' = max(마지막 일별 표, 마지막 DAU 날짜)를 어제로 자르고, 그 뒤 날은 분모에서 뺀다.
+     * 그 안에서 기록이 없는 날은 0명(유저가 없으면 GA4 표 자체가 안 생김). 시작은 기간 첫날과 첫 기록 중 늦은 날. */
+    const ltDate = c => (c && c.last_table ? `${c.last_table.slice(0, 4)}-${c.last_table.slice(4, 6)}-${c.last_table.slice(6, 8)}` : '');
+    // 하루 1번 앱들이 공통으로 확정된 마지막 날 — 유저가 0명인 날은 그 앱의 표 자체가 안 생기므로 앱 각자의 마지막 표로 자르면 안 된다.
+    const dailyDone = S.apps.map(a => ltDate(commonOf(a.key))).filter(Boolean).sort().pop() || yday;
+    const avgDau = k => {
+      const c = commonOf(k), recs = Object.keys(M.apps[k].dau).filter(d => M.apps[k].dau[d] != null).sort();
+      if (!recs.length) return null;
+      const lt = ltDate(c), last = recs[recs.length - 1];
+      // 스트리밍(일별 표 없음, 또는 일별 표보다 뒤 날짜 기록이 있음)은 어제까지 확정, 하루 1번은 공통 확정일까지
+      let to = !lt || last > lt ? yday : dailyDone;
+      if (to > yday) to = yday;
+      const from = [days[0], recs[0]].sort().pop();
+      const ds = days.filter(d => d >= from && d <= to);
+      return ds.length ? { avg: sum(ds.map(d => M.apps[k].dau[d] || 0)) / ds.length, n: ds.length, to } : null;
+    };
+    const avgOf = {};
+    order.forEach(k => { avgOf[k] = avgDau(k); });
     if (S.dauSort) {
-      const val = k => { if (S.dauSort === 'dau') return M.apps[k].dau[yday] ?? -1; const r = S.dauSort === 'd1' ? retD1(k, today) : retention(k, 7, addDays(today, -37), addDays(today, -8)); return r ? r.pct : -1; };
+      const val = k => { if (S.dauSort === 'dau') return avgOf[k] ? avgOf[k].avg : -1; const r = S.dauSort === 'd1' ? retD1(k, today) : retention(k, 7, addDays(today, -37), addDays(today, -8)); return r ? r.pct : -1; };
       const pos = new Map(order.map((k, i) => [k, i]));
       order = [...order].sort((a, b) => (val(b) - val(a)) || (pos.get(a) - pos.get(b)));
     }
@@ -642,9 +662,10 @@
     };
     const host = $('#pf-dau-grid');
     host.innerHTML = order.map(k => {
-      const c = commonOf(k), v = M.apps[k].dau[yday];
+      const c = commonOf(k), v = M.apps[k].dau[yday], a = avgOf[k];
+      const tip = a ? `${a.n}일 평균(${a.to.slice(5).replace('-', '/')}까지 확정분) · 어제 ${v != null ? nf(v) + '명' : a.to >= yday ? '0명' : '집계 전'}` : '';
       return `<div class="pf-mini" data-app="${k}"><div class="pf-mini-head"><span class="pf-mini-name">${esc(S.mask ? S.byKey[k].alias : nameOf(k))}${bizTag(S.byKey[k])}</span>` +
-        `<span class="pf-mini-val"><span class="pf-muted">어제</span> ${v != null ? nf(v) + '명' : '—'}</span></div>` +
+        `<span class="pf-mini-val" title="${tip}"><span class="pf-muted">일평균</span> ${a ? (a.avg >= 10 ? nf(a.avg) : a.avg.toFixed(1).replace(/\.0$/, '')) + '명' : '—'}</span></div>` +
         (has(k) ? `<div class="chart" id="pf-gw-${k}"></div>` + retLine(k) : `<p class="pf-mini-empty">${esc(statusText(c))}</p>`) + '</div>';
     }).join('');
     order.filter(has).forEach(k => stacked($('#pf-gw-' + k), days,
