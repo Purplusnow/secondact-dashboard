@@ -1243,16 +1243,26 @@
      "CrownCoin_CA_FR_AOS_Live"
     ],
     "conv": 36.0,
-    "cost": 12961
+    "cost": 13427
    },
    "com.purplusnow.haedamhouse": {
     "campaigns": [
      "HaedamHouse_KR_AOS_Live"
     ],
     "conv": 2.0,
-    "cost": 1104
+    "cost": 1298
+   }
+  },
+  "2026-12-17": {
+   "com.purplusnow.crowncoin": {
+    "campaigns": [
+     "CrownCoin_TW_AOS_Live",
+     "CrownCoin_KR_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 87
    }
   }
  },
- "updated": "2026-12-16T23:32:53+09:00"
+ "updated": "2026-12-17T00:32:54+09:00"
 }
