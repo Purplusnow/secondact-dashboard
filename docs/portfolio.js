@@ -195,7 +195,10 @@
       }
     }
     // 수동 판매 기록(manual_sales.json) — 판매 리포트가 아직 안 담은 주문만. earn 은 이미 실수령(수수료·세금 뺀 값).
+    // ga4:true = GA4 에도 있는 주문을 미리 넣은 것 → GA4 수집(iap_ga4.json updated)이 주문 시각을 지나면 GA4 값만 쓴다.
+    const ga4At = (S.iapGa4 && S.iapGa4.updated) ? new Date(S.iapGa4.updated) : null;
     for (const o of manualOrders()) {
+      if (o.ga4 && ga4At && ga4At >= new Date(o.at)) continue;
       const k = byPkg[o.package] || '_other';
       M.apps[k].iap[o.date] = (M.apps[k].iap[o.date] || 0) + o.earn * rate(o.currency || 'KRW', o.date);
     }

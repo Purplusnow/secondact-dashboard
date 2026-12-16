@@ -64,6 +64,62 @@
       "kind": "iap",
       "sku": "remove_ads",
       "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영(12/16 GA4 일별 테이블 아직 없음 — 내일 iap_purchase 들어오면 확인). 국가 미상, earn = 2.05 × 0.85 추정"
+    },
+    {
+      "order": "GPA.3348-6461-4450-11855",
+      "package": "com.purplusnow.crowncoin",
+      "at": "2026-12-16T11:30+09:00",
+      "date": "2026-12-16",
+      "country": "KR",
+      "currency": "KRW",
+      "price": 2500,
+      "earn": 2125,
+      "kind": "iap",
+      "sku": "starter_comeback",
+      "ga4": true,
+      "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영. ga4=true: GA4 에도 이미 있음(확인) — iap_ga4.json updated 가 주문 시각을 지나면 화면이 이 줄을 건너뛴다(이중 집계 없음). earn = 2,500 × 0.85"
+    },
+    {
+      "order": "GPA.3383-5629-3001-44342",
+      "package": "com.purplusnow.crowncoin",
+      "at": "2026-12-16T11:38+09:00",
+      "date": "2026-12-16",
+      "country": "KR",
+      "currency": "KRW",
+      "price": 1100,
+      "earn": 935,
+      "kind": "iap",
+      "sku": "starter_seed",
+      "ga4": true,
+      "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영. ga4=true: GA4 에도 이미 있음(확인) — iap_ga4.json updated 가 주문 시각을 지나면 화면이 이 줄을 건너뛴다(이중 집계 없음). earn = 1,100 × 0.85"
+    },
+    {
+      "order": "GPA.3315-4628-8247-87560",
+      "package": "com.purplusnow.crowncoin",
+      "at": "2026-12-16T12:00+09:00",
+      "date": "2026-12-16",
+      "country": "KR",
+      "currency": "KRW",
+      "price": 5500,
+      "earn": 4675,
+      "kind": "iap",
+      "sku": "starter_leap",
+      "ga4": true,
+      "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영. ga4=true: GA4 에도 이미 있음(확인) — iap_ga4.json updated 가 주문 시각을 지나면 화면이 이 줄을 건너뛴다(이중 집계 없음). earn = 5,500 × 0.85"
+    },
+    {
+      "order": "GPA.3310-9192-7927-03237",
+      "package": "com.purplusnow.crowncoin",
+      "at": "2026-12-16T12:13+09:00",
+      "date": "2026-12-16",
+      "country": "JP",
+      "currency": "JPY",
+      "price": 140,
+      "earn": 108,
+      "kind": "iap",
+      "sku": "starter_seed",
+      "ga4": true,
+      "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영. ga4=true: GA4 에도 이미 있음(확인) — iap_ga4.json updated 가 주문 시각을 지나면 화면이 이 줄을 건너뛴다(이중 집계 없음). earn = 140/1.1(JP 부가세) × 0.85"
     }
   ]
 }
