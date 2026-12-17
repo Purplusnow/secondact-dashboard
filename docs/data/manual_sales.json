@@ -63,7 +63,8 @@
       "earn": 1.74,
       "kind": "iap",
       "sku": "remove_ads",
-      "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영(12/16 GA4 일별 테이블 아직 없음 — 내일 iap_purchase 들어오면 확인). 국가 미상, earn = 2.05 × 0.85 추정"
+      "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영(12/16 GA4 일별 테이블 아직 없음 — 내일 iap_purchase 들어오면 확인). 국가 미상, earn = 2.05 × 0.85 추정 → 12/17 GA4 에 USD 1.99(정가, Play 표시 2.05 는 미국 세금 포함)로 도착 확인, ga4:true",
+      "ga4": true
     },
     {
       "order": "GPA.3348-6461-4450-11855",
@@ -132,7 +133,8 @@
       "earn": 7480,
       "kind": "iap",
       "sku": "haedam_full",
-      "added": "2026-12-17 · Play Console 주문 스크린샷, 형 지시로 임시 반영(09:07 조회 땐 GA4 intraday 에 purchase 아직 없음). GA4 에 들어오면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 8,800 × 0.85 추정"
+      "added": "2026-12-17 · Play Console 주문 스크린샷, 형 지시로 임시 반영(09:07 조회 땐 GA4 intraday 에 purchase 아직 없음). GA4 에 들어오면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 8,800 × 0.85 추정 → 12/17 10:16 GA4 도착 확인, ga4:true",
+      "ga4": true
     }
   ]
 }
