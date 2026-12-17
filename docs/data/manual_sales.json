@@ -120,6 +120,19 @@
       "sku": "starter_seed",
       "ga4": true,
       "added": "2026-12-16 · Play Console 주문 스크린샷, 형 지시로 임시 반영. ga4=true: GA4 에도 이미 있음(확인) — iap_ga4.json updated 가 주문 시각을 지나면 화면이 이 줄을 건너뛴다(이중 집계 없음). earn = 140/1.1(JP 부가세) × 0.85"
+    },
+    {
+      "order": "GPA.3372-1055-4764-24660",
+      "package": "com.purplusnow.haedamhouse",
+      "at": "2026-12-17T08:48+09:00",
+      "date": "2026-12-17",
+      "country": "KR",
+      "currency": "KRW",
+      "price": 8800,
+      "earn": 7480,
+      "kind": "iap",
+      "sku": "haedam_full",
+      "added": "2026-12-17 · Play Console 주문 스크린샷, 형 지시로 임시 반영(09:07 조회 땐 GA4 intraday 에 purchase 아직 없음). GA4 에 들어오면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 8,800 × 0.85 추정"
     }
   ]
 }
