@@ -1997,13 +1997,20 @@
     },
     {
       "date": "2026-12-18",
-      "ads": 5
+      "ads": 5,
+      "admob": {
+        "USD": 0.23
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.22,
+        "OneLine Path: One Line Puzzle": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
     "ads": "2026-12-18T00:32:51+09:00",
-    "admob": "2026-12-18T00:32:51+09:00",
+    "admob": "2026-12-18T01:28:44+09:00",
     "iap_scanned": "2026-12-17"
   }
 }
