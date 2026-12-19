@@ -2034,19 +2034,22 @@
     },
     {
       "date": "2026-12-20",
-      "ads": 170,
+      "ads": 663,
       "admob": {
-        "USD": 0.07
+        "USD": 0.15
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 0.07
+        "Crown & Coin: Idle Estate": 0.11,
+        "Abyss Lantern: Idle Deep RPG": 0.02,
+        "Rooftop Weather: Live Sky": 0.01,
+        "Second Act: Property Tycoon": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-20T00:32:51+09:00",
-    "admob": "2026-12-20T00:50:57+09:00",
+    "ads": "2026-12-20T01:32:55+09:00",
+    "admob": "2026-12-20T01:32:56+09:00",
     "iap_scanned": "2026-12-19"
   }
 }

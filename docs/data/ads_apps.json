@@ -1305,34 +1305,37 @@
      "CrownCoin_CA_AU_GB_NZ_IE_AOS_Live",
      "CrownCoin_CA_FR_AOS_Live"
     ],
-    "conv": 31.0,
+    "conv": 35.0,
     "cost": 12432
    },
    "com.purplusnow.haedamhouse": {
     "campaigns": [
      "HaedamHouse_KR_AOS_Live"
     ],
-    "conv": 5.0,
+    "conv": 6.0,
     "cost": 1653
    }
   },
   "2026-12-20": {
    "com.purplusnow.crowncoin": {
     "campaigns": [
+     "CrownCoin_JP_AOS_Live",
+     "CrownCoin_TW_AOS_Live",
+     "CrownCoin_US_AOS_Live",
      "CrownCoin_KR_AOS_Live",
      "CrownCoin_CA_AU_GB_NZ_IE_AOS_Live"
     ],
     "conv": 0.0,
-    "cost": 131
+    "cost": 596
    },
    "com.purplusnow.haedamhouse": {
     "campaigns": [
      "HaedamHouse_KR_AOS_Live"
     ],
     "conv": 0.0,
-    "cost": 38
+    "cost": 67
    }
   }
  },
- "updated": "2026-12-20T00:32:51+09:00"
+ "updated": "2026-12-20T01:32:56+09:00"
 }
