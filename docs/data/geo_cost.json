@@ -7705,7 +7705,7 @@
     "clicks": 1,
     "conv": 0.0,
     "cost": 73,
-    "impr": 38
+    "impr": 37
    },
    "CA": {
     "clicks": 17,
@@ -7720,16 +7720,16 @@
     "impr": 93
    },
    "JP": {
-    "clicks": 89,
+    "clicks": 90,
     "conv": 16.0,
-    "cost": 2519,
-    "impr": 973
+    "cost": 2522,
+    "impr": 976
    },
    "KR": {
     "clicks": 170,
     "conv": 13.0,
     "cost": 4901,
-    "impr": 1732
+    "impr": 1729
    },
    "NZ": {
     "clicks": 4,
@@ -7741,53 +7741,59 @@
     "clicks": 79,
     "conv": 7.0,
     "cost": 2987,
-    "impr": 1145
+    "impr": 1127
    },
    "US": {
     "clicks": 42,
     "conv": 4.0,
     "cost": 2513,
-    "impr": 363
+    "impr": 362
    }
   },
   "2026-12-20": {
+   "AU": {
+    "clicks": 1,
+    "conv": 0.0,
+    "cost": 61,
+    "impr": 21
+   },
    "CA": {
     "clicks": 2,
     "conv": 0.0,
     "cost": 40,
-    "impr": 31
+    "impr": 36
    },
    "GB": {
-    "clicks": 2,
+    "clicks": 3,
     "conv": 0.0,
-    "cost": 117,
+    "cost": 161,
     "impr": 12
    },
    "JP": {
-    "clicks": 3,
+    "clicks": 5,
     "conv": 0.0,
-    "cost": 67,
-    "impr": 66
+    "cost": 79,
+    "impr": 99
    },
    "KR": {
-    "clicks": 6,
+    "clicks": 15,
     "conv": 0.0,
-    "cost": 125,
-    "impr": 107
+    "cost": 462,
+    "impr": 162
    },
    "TW": {
-    "clicks": 8,
+    "clicks": 11,
     "conv": 0.0,
-    "cost": 170,
-    "impr": 105
+    "cost": 197,
+    "impr": 117
    },
    "US": {
-    "clicks": 3,
+    "clicks": 5,
     "conv": 0.0,
-    "cost": 144,
-    "impr": 19
+    "cost": 222,
+    "impr": 43
    }
   }
  },
- "updated": "2026-12-20T01:32:55+09:00"
+ "updated": "2026-12-20T02:32:55+09:00"
 }
