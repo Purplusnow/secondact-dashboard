@@ -67,6 +67,8 @@ jobs:
       GCP_SA_QUILLANDQUEST: ${{ secrets.GCP_SA_QUILLANDQUEST }}
       GCP_SA_CHAINALCHEMY: ${{ secrets.GCP_SA_CHAINALCHEMY }}
       GCP_SA_REALCLAW: ${{ secrets.GCP_SA_REALCLAW }}
+      GCP_SA_BILLIARDSMASTER: ${{ secrets.GCP_SA_BILLIARDSMASTER }}
+      GCP_SA_CHECKDAY: ${{ secrets.GCP_SA_CHECKDAY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
