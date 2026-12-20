@@ -126,6 +126,11 @@ def main() -> None:
                 if r["ord"] and not GPA.match(r["ord"]):   # 위조 결제(주문번호 형식이 Play 와 다름)
                     fake[r["d"]] = fake.get(r["d"], 0) + 1
                     continue
+                # 한국 기기인데 USD — Play 는 한국 결제 프로필에 늘 KRW 를 준다. 2026-12-21 빗물초밥: 주문번호를 안 남기는
+                # 앱에서 한국 S9 유저가 첫 세션 1분 안에 7개 상품 $71(정가 그대로의 USD)을 '결제' — 위조 결제 앱(형 확인: Play 주문 없음).
+                if r["kr"] and (r["cur"] or "") == "USD":
+                    fake[r["d"]] = fake.get(r["d"], 0) + 1
+                    continue
                 if r["val"] and r["cur"]:
                     cur, amt = r["cur"], float(r["val"])
                 elif r["micros"] and r["cur"]:
