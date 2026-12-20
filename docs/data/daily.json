@@ -2034,12 +2034,12 @@
     },
     {
       "date": "2026-12-20",
-      "ads": 13129,
+      "ads": 13196,
       "admob": {
-        "USD": 8.32
+        "USD": 8.29
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 5.04,
+        "Crown & Coin: Idle Estate": 5.01,
         "Abyss Lantern: Idle Deep RPG": 2.22,
         "Second Act: Property Tycoon": 0.63,
         "Real Claw: 3D Claw Machine": 0.2,
@@ -2053,13 +2053,22 @@
     },
     {
       "date": "2026-12-21",
-      "ads": 187
+      "ads": 950,
+      "admob": {
+        "USD": 0.14
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.08,
+        "Seoul Subway - Live Metro Map": 0.04,
+        "Second Act: Property Tycoon": 0.01,
+        "Abyss Lantern: Idle Deep RPG": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-21T00:32:53+09:00",
-    "admob": "2026-12-21T00:32:54+09:00",
+    "ads": "2026-12-21T01:32:53+09:00",
+    "admob": "2026-12-21T01:32:54+09:00",
     "iap_scanned": "2026-12-20"
   }
 }
