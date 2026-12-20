@@ -65,6 +65,8 @@ jobs:
       GCP_SA_ROOFTOPWEATHER: ${{ secrets.GCP_SA_ROOFTOPWEATHER }}
       GCP_SA_SPIKESTAR: ${{ secrets.GCP_SA_SPIKESTAR }}
       GCP_SA_QUILLANDQUEST: ${{ secrets.GCP_SA_QUILLANDQUEST }}
+      GCP_SA_CHAINALCHEMY: ${{ secrets.GCP_SA_CHAINALCHEMY }}
+      GCP_SA_REALCLAW: ${{ secrets.GCP_SA_REALCLAW }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
