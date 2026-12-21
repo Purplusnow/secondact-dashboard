@@ -35,6 +35,7 @@ import os
 import pathlib
 import sys
 import urllib.parse
+import urllib.error
 import urllib.request
 import zipfile
 from datetime import date, datetime, timedelta, timezone
@@ -226,10 +227,13 @@ def export_ads(start: date, end: date, out: pathlib.Path) -> None:
                       "endDate": {"year": end.year, "month": end.month, "day": end.day}},
         "dimensions": ["DATE", "APP", "COUNTRY", "FORMAT"],
         "metrics": ["ESTIMATED_EARNINGS", "IMPRESSIONS"],
-        "localizationSettings": {"currencyCode": "USD"},
-        "timeZone": "Asia/Seoul"}}
-    res = post(f"{ADMOB_API}/accounts/{pub}/networkReport:generate", json.dumps(spec).encode(),
-               {"Authorization": "Bearer " + admob_token(), "Content-Type": "application/json"})
+        "localizationSettings": {"currencyCode": "USD"}}}   # 날짜는 계정 시간대(대시보드 daily.json 과 같은 기준)
+    try:
+        res = post(f"{ADMOB_API}/accounts/{pub}/networkReport:generate", json.dumps(spec).encode(),
+                   {"Authorization": "Bearer " + admob_token(), "Content-Type": "application/json"})
+    except urllib.error.HTTPError as e:
+        print(e.read().decode()[:1000], file=sys.stderr)
+        raise
     by_label = {lab: a for a in APPS for lab in (a.get("admob") or [])}
     fx = FX(start, end, {"USD"})
     cols = ["date", "game", "game_name", "admob_app", "platform", "country", "ad_network", "ad_format",
