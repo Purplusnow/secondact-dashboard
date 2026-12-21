@@ -450,9 +450,9 @@
         const adsOf = ds => sum(S.daily.filter(r => ds.includes(r.date)).map(r => r.ads || 0));
         const sp = adsOf(mDays), net = monRev - sp, yd = adsOf([yday]);
         const pnet = past.length ? proj - (adsOf(past) / past.length) * dim : 0;
-        const sgn = v => (v < 0 ? '−' : '') + krw(Math.abs(v));
+        const sgn = krw1;   // 소수 1자리(₩37.2만) — 형 지시 2026-12-21
         return [
-          tile('이번 달 광고비', krw(sp), `어제 ${krw(yd)} · 오늘 ${krw(adsOf([today]))}`),
+          tile('이번 달 광고비', krw1(sp), `어제 ${krw(yd)} · 오늘 ${krw(adsOf([today]))}`),
           tile('이번 달 순익', sgn(net), `매출 − 광고비${past.length ? ` · 예상 ${sgn(pnet)}` : ''}`),
         ];
       })(),
