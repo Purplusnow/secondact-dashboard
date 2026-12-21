@@ -1,0 +1,43 @@
+# 광고 수익 원장(AdMob 일×앱×국가×형식) CSV — 구글애즈 세션용(tools/export_revenue.py ads).
+# AdMob 키가 여기(시크릿)에만 있어서 Actions 에서 만든다. 커밋하지 않고 아티팩트로만 남긴다(1일 보관).
+#   gh workflow run export-revenue.yml -f start=2026-10-01
+#   gh run download <id> -n revenue-ads -D ~/dev/googleads-auto/data/revenue
+# 인앱 주문·일별 요약은 로컬에서 만든다(Play 재무 버킷 키가 로컬 keystore 에 있다).
+name: export-revenue
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: '시작일 (KST, YYYY-MM-DD)'
+        required: false
+        default: '2026-10-01'
+      end:
+        description: '끝일 (비우면 어제)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  ads:
+    runs-on: ubuntu-latest
+    env:
+      ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+      ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+      ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+      ADMOB_PUBLISHER_ID: ${{ secrets.ADMOB_PUBLISHER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: AdMob 원장
+        run: |
+          python3 tools/export_revenue.py ads --out out --start "${{ inputs.start }}" ${{ inputs.end && format('--end {0}', inputs.end) || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revenue-ads
+          path: out/revenue_ads_daily.csv
+          retention-days: 1
