@@ -258,7 +258,7 @@ def export_ads(start: date, end: date, out: pathlib.Path) -> None:
         fmt = dv.get("FORMAT", {}).get("value", "")
         rows.append({"date": d, "game": a.get("key", ""), "game_name": a.get("name", lab), "admob_app": lab,
                      "platform": "AOS", "country": dv.get("COUNTRY", {}).get("value", ""),
-                     "ad_network": "AdMob", "ad_format": fmt, "ad_format_ko": FORMAT_KO.get(fmt, fmt),
+                     "ad_network": "AdMob", "ad_format": fmt, "ad_format_ko": FORMAT_KO.get(fmt.upper(), fmt),
                      "impressions": imp, "revenue": round(usd, 6), "currency": "USD",
                      "fx_rate_krw": round(rate, 4), "fx_date": fx_date, "fx_source": fx_src,
                      "revenue_krw": round(usd * rate, 1)})
