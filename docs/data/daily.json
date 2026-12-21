@@ -2053,12 +2053,12 @@
     },
     {
       "date": "2026-12-21",
-      "ads": 14882,
+      "ads": 14903,
       "admob": {
-        "USD": 6.44
+        "USD": 6.45
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 4.71,
+        "Crown & Coin: Idle Estate": 4.72,
         "Second Act: Property Tycoon": 0.78,
         "Spike Star: Volleyball Idle": 0.28,
         "Abyss Lantern: Idle Deep RPG": 0.27,
@@ -2073,13 +2073,22 @@
     },
     {
       "date": "2026-12-22",
-      "ads": 0
+      "ads": 6,
+      "admob": {
+        "USD": 0.21
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.14,
+        "Abyss Lantern: Idle Deep RPG": 0.04,
+        "Second Act: Property Tycoon": 0.02,
+        "Spike Star: Volleyball Idle": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-22T00:32:55+09:00",
-    "admob": "2026-12-22T00:32:56+09:00",
+    "ads": "2026-12-22T01:32:55+09:00",
+    "admob": "2026-12-22T01:32:56+09:00",
     "iap_scanned": "2026-12-21"
   }
 }
