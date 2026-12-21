@@ -147,7 +147,8 @@
       "earn": 5610,
       "kind": "iap",
       "sku": "haemu_full",
-      "added": "2026-12-21 · Play Console 주문 스크린샷, 형 지시로 임시 반영(22:24 조회 땐 GA4 intraday 에 paywall_buy 아직 없음). GA4 에 들어오면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 6,600 × 0.85 추정"
+      "added": "2026-12-21 · Play Console 주문 스크린샷, 형 지시로 임시 반영(22:24 조회 땐 GA4 intraday 에 paywall_buy 아직 없음). GA4 에 들어오면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 6,600 × 0.85 추정 → 12/22 07:20 수집에서 GA4 도착 확인(haemu 12/21 KRW 6600), ga4:true",
+      "ga4": true
     }
   ]
 }
