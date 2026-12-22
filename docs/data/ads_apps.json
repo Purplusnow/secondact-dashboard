@@ -1395,7 +1395,25 @@
     "conv": 8.0,
     "cost": 2623
    }
+  },
+  "2026-12-23": {
+   "com.purplusnow.crowncoin": {
+    "campaigns": [
+     "CrownCoin_JP_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 24
+   },
+   "com.purplusnow.haedamhouse": {
+    "campaigns": [
+     "HaedamHouse_JP_AOS_Live",
+     "HaedamHouse_KR_AOS_Live",
+     "HaedamHouse_DE_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 67
+   }
   }
  },
- "updated": "2026-12-23T00:32:55+09:00"
+ "updated": "2026-12-23T01:32:57+09:00"
 }
