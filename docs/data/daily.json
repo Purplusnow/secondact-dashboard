@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -2073,13 +2073,13 @@
     },
     {
       "date": "2026-12-22",
-      "ads": 15385,
+      "ads": 15448,
       "admob": {
-        "USD": 6.29
+        "USD": 6.36
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 4.19,
-        "Second Act: Property Tycoon": 1.25,
+        "Crown & Coin: Idle Estate": 4.25,
+        "Second Act: Property Tycoon": 1.26,
         "Abyss Lantern: Idle Deep RPG": 0.58,
         "Spike Star: Volleyball Idle": 0.07,
         "Pocket Pitwall: Racing Manager": 0.07,
@@ -2089,12 +2089,22 @@
         "Seoul Subway - Live Metro Map": 0.01,
         "Eye Training: Eye Exercises": 0.01
       }
+    },
+    {
+      "date": "2026-12-23",
+      "ads": 0,
+      "admob": {
+        "USD": 0.01
+      },
+      "admob_apps": {
+        "Spike Star: Volleyball Idle": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-22T23:32:55+09:00",
-    "admob": "2026-12-22T23:46:24+09:00",
+    "ads": "2026-12-23T00:32:55+09:00",
+    "admob": "2026-12-23T00:32:55+09:00",
     "iap_scanned": "2026-12-22"
   }
 }
