@@ -70,6 +70,7 @@ jobs:
       GCP_SA_BILLIARDSMASTER: ${{ secrets.GCP_SA_BILLIARDSMASTER }}
       GCP_SA_CHECKDAY: ${{ secrets.GCP_SA_CHECKDAY }}
       GCP_SA_LUMENLEGION: ${{ secrets.GCP_SA_LUMENLEGION }}
+      GCP_SA_KICKOFFSEVENTEEN: ${{ secrets.GCP_SA_KICKOFFSEVENTEEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
