@@ -2140,12 +2140,12 @@
     },
     {
       "date": "2026-12-25",
-      "ads": 25303,
+      "ads": 25357,
       "admob": {
-        "USD": 6.86
+        "USD": 6.84
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 4.81,
+        "Crown & Coin: Idle Estate": 4.79,
         "Second Act: Property Tycoon": 0.78,
         "Abyss Lantern: Idle Deep RPG": 0.45,
         "Kickoff Seventeen: Soccer Star": 0.2,
@@ -2165,12 +2165,14 @@
       "date": "2026-12-26",
       "ads": 0,
       "admob": {
-        "USD": 0.27
+        "USD": 0.69
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 0.21,
+        "Crown & Coin: Idle Estate": 0.6,
+        "Abyss Lantern: Idle Deep RPG": 0.03,
         "Second Act: Property Tycoon": 0.02,
-        "Abyss Lantern: Idle Deep RPG": 0.02,
+        "Rooftop Weather: Live Sky": 0.01,
+        "Real Claw: 3D Claw Machine": 0.01,
         "Cloud Guardians: Merge Defense": 0.01,
         "Spike Star: Volleyball Idle": 0.01
       }
@@ -2178,8 +2180,8 @@
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-26T01:32:53+09:00",
-    "admob": "2026-12-26T01:32:53+09:00",
+    "ads": "2026-12-26T02:32:57+09:00",
+    "admob": "2026-12-26T02:32:58+09:00",
     "iap_scanned": "2026-12-25"
   }
 }
