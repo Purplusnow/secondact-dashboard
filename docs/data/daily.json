@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -2140,32 +2140,43 @@
     },
     {
       "date": "2026-12-25",
-      "ads": 25267,
+      "ads": 25303,
       "admob": {
-        "USD": 6.6
+        "USD": 6.8
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 4.62,
+        "Crown & Coin: Idle Estate": 4.74,
         "Second Act: Property Tycoon": 0.78,
         "Abyss Lantern: Idle Deep RPG": 0.45,
         "Kickoff Seventeen: Soccer Star": 0.2,
         "Cloud Guardians: Merge Defense": 0.16,
-        "Playball Seventeen: Baseball": 0.14,
+        "Playball Seventeen: Baseball": 0.15,
+        "Merge Railway: Train Makeover": 0.08,
         "Real Claw: 3D Claw Machine": 0.06,
         "Quill & Quest: Rune Roguelike": 0.05,
-        "Merge Railway: Train Makeover": 0.05,
-        "Pocket Pitwall: Racing Manager": 0.03,
+        "Spike Star: Volleyball Idle": 0.05,
+        "Pocket Pitwall: Racing Manager": 0.04,
         "Rooftop Weather: Live Sky": 0.02,
-        "Spike Star: Volleyball Idle": 0.02,
         "Billiards Master: Pool & Carom": 0.01,
         "Eye Training: Eye Exercises": 0.01
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "ads": 0,
+      "admob": {
+        "USD": 0.02
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.01,
+        "Second Act: Property Tycoon": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-25T23:32:57+09:00",
-    "admob": "2026-12-25T23:32:58+09:00",
+    "ads": "2026-12-26T00:32:55+09:00",
+    "admob": "2026-12-26T00:32:56+09:00",
     "iap_scanned": "2026-12-25"
   }
 }
