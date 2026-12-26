@@ -73,6 +73,7 @@ jobs:
       GCP_SA_KICKOFFSEVENTEEN: ${{ secrets.GCP_SA_KICKOFFSEVENTEEN }}
       GCP_SA_PLAYBALLSEVENTEEN: ${{ secrets.GCP_SA_PLAYBALLSEVENTEEN }}
       GCP_SA_ASHENSPIRE: ${{ secrets.GCP_SA_ASHENSPIRE }}
+      GCP_SA_JUMPBALLSEVENTEEN: ${{ secrets.GCP_SA_JUMPBALLSEVENTEEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
