@@ -1518,7 +1518,7 @@
      "CrownCoin_KR_AOS_Live"
     ],
     "conv": 19.0,
-    "cost": 10005
+    "cost": 10103
    },
    "com.purplusnow.haedamhouse": {
     "campaigns": [
@@ -1526,17 +1526,34 @@
      "HaedamHouse_KR_AOS_Live",
      "HaedamHouse_DE_AOS_Live"
     ],
-    "conv": 25.0,
-    "cost": 13345
+    "conv": 28.0,
+    "cost": 13852
    },
    "com.purplusnow.secondactlife": {
     "campaigns": [
      "SALife_US_AOS_Live"
     ],
     "conv": 4.0,
-    "cost": 2192
+    "cost": 2304
+   }
+  },
+  "2026-12-28": {
+   "com.purplusnow.crowncoin": {
+    "campaigns": [
+     "CrownCoin_US_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 107
+   },
+   "com.purplusnow.haedamhouse": {
+    "campaigns": [
+     "HaedamHouse_KR_AOS_Live",
+     "HaedamHouse_DE_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 30
    }
   }
  },
- "updated": "2026-12-27T23:32:53+09:00"
+ "updated": "2026-12-28T00:32:52+09:00"
 }
