@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -2210,14 +2210,14 @@
     },
     {
       "date": "2026-12-28",
-      "ads": 15052,
+      "ads": 15824,
       "admob": {
-        "USD": 10.33
+        "USD": 10.65
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 5.47,
+        "Crown & Coin: Idle Estate": 5.78,
         "Playball Seventeen: Baseball": 2.18,
-        "Second Act: Property Tycoon": 1.23,
+        "Second Act: Property Tycoon": 1.24,
         "Real Claw: 3D Claw Machine": 0.75,
         "Abyss Lantern: Idle Deep RPG": 0.18,
         "Quill & Quest: Rune Roguelike": 0.15,
@@ -2230,12 +2230,22 @@
         "Eye Training: Eye Exercises": 0.01,
         "Drakewing: Dragon Sky Shooter": 0.01
       }
+    },
+    {
+      "date": "2026-12-29",
+      "ads": 500,
+      "admob": {
+        "USD": 0.05
+      },
+      "admob_apps": {
+        "Abyss Lantern: Idle Deep RPG": 0.05
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-28T23:32:54+09:00",
-    "admob": "2026-12-28T23:32:55+09:00",
+    "ads": "2026-12-29T00:32:54+09:00",
+    "admob": "2026-12-29T00:32:55+09:00",
     "iap_scanned": "2026-12-28"
   }
 }
