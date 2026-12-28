@@ -2212,7 +2212,7 @@
       "date": "2026-12-28",
       "ads": 15824,
       "admob": {
-        "USD": 10.65
+        "USD": 10.66
       },
       "admob_apps": {
         "Crown & Coin: Idle Estate": 5.78,
@@ -2227,6 +2227,7 @@
         "Pocket Pitwall: Racing Manager": 0.04,
         "Kickoff Seventeen: Soccer Star": 0.03,
         "Rooftop Weather: Live Sky": 0.03,
+        "Ashen Spire: Text Roguelite": 0.01,
         "Eye Training: Eye Exercises": 0.01,
         "Drakewing: Dragon Sky Shooter": 0.01
       }
@@ -2235,17 +2236,23 @@
       "date": "2026-12-29",
       "ads": 500,
       "admob": {
-        "USD": 0.05
+        "USD": 0.38
       },
       "admob_apps": {
-        "Abyss Lantern: Idle Deep RPG": 0.05
+        "Crown & Coin: Idle Estate": 0.22,
+        "Abyss Lantern: Idle Deep RPG": 0.07,
+        "Second Act: Property Tycoon": 0.03,
+        "Aurorate: Currency Converter": 0.02,
+        "Rooftop Weather: Live Sky": 0.02,
+        "Billiards Master: Pool & Carom": 0.01,
+        "Pocket Pitwall: Racing Manager": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
     "ads": "2026-12-29T00:32:54+09:00",
-    "admob": "2026-12-29T00:32:55+09:00",
+    "admob": "2026-12-29T01:26:22+09:00",
     "iap_scanned": "2026-12-28"
   }
 }
