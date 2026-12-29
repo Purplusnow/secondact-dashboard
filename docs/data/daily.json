@@ -2233,7 +2233,7 @@
     },
     {
       "date": "2026-12-29",
-      "ads": 13618,
+      "ads": 13632,
       "admob": {
         "USD": 14.07
       },
@@ -2257,13 +2257,24 @@
     },
     {
       "date": "2026-12-30",
-      "ads": 0
+      "ads": 0,
+      "admob": {
+        "USD": 0.45
+      },
+      "admob_apps": {
+        "Abyss Lantern: Idle Deep RPG": 0.15,
+        "Crown & Coin: Idle Estate": 0.14,
+        "Real Claw: 3D Claw Machine": 0.06,
+        "Playball Seventeen: Baseball": 0.05,
+        "Second Act: Property Tycoon": 0.04,
+        "Pocket Pitwall: Racing Manager": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-30T00:32:57+09:00",
-    "admob": "2026-12-30T00:32:58+09:00",
+    "ads": "2026-12-30T01:32:54+09:00",
+    "admob": "2026-12-30T01:32:55+09:00",
     "iap_scanned": "2026-12-29"
   }
 }
