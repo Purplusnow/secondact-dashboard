@@ -313,6 +313,20 @@
       "sku": "gem_pack_1",
       "ga4": true,
       "added": "2026-12-29 · Play Console 주문 스크린샷(합계는 세금 11.1% 포함), 임시 반영. ga4=true: GA4 에도 이미 있음(14:00 조회로 확인) — iap_ga4.json updated 가 주문 시각을 지나면 화면이 이 줄을 건너뛴다(이중 집계 없음). earn = 60,000(세전) × 0.85"
+    },
+    {
+      "order": "GPA.3359-1085-5905-24595",
+      "package": "com.purplusnow.crowncoin",
+      "at": "2026-12-30T04:16+09:00",
+      "date": "2026-12-30",
+      "country": "TW",
+      "currency": "TWD",
+      "price": 60,
+      "earn": 48.57,
+      "kind": "iap",
+      "sku": "starter_comeback",
+      "ga4": true,
+      "added": "2026-12-30 · Play Console 주문 스크린샷, 임시 반영. ga4=true: GA4 에도 이미 있음(09:09 조회로 확인) — 다음 수집 때 GA4 값으로 자동 대체. earn = 60(세금 5% 포함) ÷ 1.05 × 0.85"
     }
   ]
 }
