@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -2235,10 +2235,10 @@
       "date": "2026-12-29",
       "ads": 13632,
       "admob": {
-        "USD": 14.07
+        "USD": 14.15
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 8.75,
+        "Crown & Coin: Idle Estate": 8.83,
         "Playball Seventeen: Baseball": 2.78,
         "Second Act: Property Tycoon": 1.21,
         "Kickoff Seventeen: Soccer Star": 0.33,
@@ -2257,32 +2257,45 @@
     },
     {
       "date": "2026-12-30",
-      "ads": 12161,
+      "ads": 12186,
       "admob": {
-        "USD": 9.42
+        "USD": 9.93
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 6.58,
-        "Second Act: Property Tycoon": 0.87,
-        "Playball Seventeen: Baseball": 0.48,
-        "Real Claw: 3D Claw Machine": 0.48,
+        "Crown & Coin: Idle Estate": 6.81,
+        "Second Act: Property Tycoon": 0.9,
+        "Playball Seventeen: Baseball": 0.57,
+        "Real Claw: 3D Claw Machine": 0.53,
         "Abyss Lantern: Idle Deep RPG": 0.4,
         "Kickoff Seventeen: Soccer Star": 0.28,
         "Pocket Pitwall: Racing Manager": 0.11,
         "Drakewing: Dragon Sky Shooter": 0.07,
         "Merge Railway: Train Makeover": 0.06,
+        "FaceLapse: AI Face Age": 0.05,
+        "World Restaurant Tour": 0.05,
         "Spike Star: Volleyball Idle": 0.03,
         "Rooftop Weather: Live Sky": 0.02,
         "Billiards Master: Pool & Carom": 0.02,
         "Seoul Subway - Live Metro Map": 0.01,
-        "Cloud Guardians: Merge Defense": 0.01
+        "Cloud Guardians: Merge Defense": 0.01,
+        "Eye Training: Eye Exercises": 0.01
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "ads": 0,
+      "admob": {
+        "USD": 0.09
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.09
       }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-30T22:32:55+09:00",
-    "admob": "2026-12-30T23:09:51+09:00",
+    "ads": "2026-12-31T00:33:00+09:00",
+    "admob": "2026-12-31T00:33:01+09:00",
     "iap_scanned": "2026-12-30"
   }
 }
