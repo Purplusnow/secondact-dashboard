@@ -2235,10 +2235,10 @@
       "date": "2026-12-29",
       "ads": 13632,
       "admob": {
-        "USD": 14.15
+        "USD": 14.07
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 8.83,
+        "Crown & Coin: Idle Estate": 8.75,
         "Playball Seventeen: Baseball": 2.78,
         "Second Act: Property Tycoon": 1.21,
         "Kickoff Seventeen: Soccer Star": 0.33,
@@ -2285,17 +2285,20 @@
       "date": "2026-12-31",
       "ads": 0,
       "admob": {
-        "USD": 0.09
+        "USD": 0.22
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 0.09
+        "Crown & Coin: Idle Estate": 0.15,
+        "Abyss Lantern: Idle Deep RPG": 0.05,
+        "Second Act: Property Tycoon": 0.01,
+        "Real Claw: 3D Claw Machine": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2026-12-31T00:33:00+09:00",
-    "admob": "2026-12-31T00:33:01+09:00",
+    "ads": "2026-12-31T01:32:55+09:00",
+    "admob": "2026-12-31T01:32:55+09:00",
     "iap_scanned": "2026-12-30"
   }
 }
