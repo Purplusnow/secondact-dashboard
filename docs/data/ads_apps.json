@@ -1629,8 +1629,8 @@
      "CrownCoin_US_AOS_Live",
      "CrownCoin_KR_AOS_Live"
     ],
-    "conv": 15.0,
-    "cost": 7335
+    "conv": 18.0,
+    "cost": 7764
    },
    "com.purplusnow.playballseventeen": {
     "campaigns": [
@@ -1639,10 +1639,29 @@
      "PlayBall17_KR_AOS_Live",
      "PlayBall17_US_AOS_Live"
     ],
-    "conv": 85.0,
-    "cost": 17157
+    "conv": 86.0,
+    "cost": 17222
+   }
+  },
+  "2027-01-01": {
+   "com.purplusnow.crowncoin": {
+    "campaigns": [
+     "CrownCoin_TW_AOS_Live",
+     "CrownCoin_US_AOS_Live",
+     "CrownCoin_KR_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 148
+   },
+   "com.purplusnow.playballseventeen": {
+    "campaigns": [
+     "PlayBall17_TW_AOS_Live",
+     "PlayBall17_KR_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 51
    }
   }
  },
- "updated": "2026-12-31T23:32:54+09:00"
+ "updated": "2027-01-01T00:33:12+09:00"
 }
