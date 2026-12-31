@@ -369,7 +369,8 @@
       "earn": 242.86,
       "kind": "iap",
       "sku": "patron",
-      "added": "2026-12-31 · Play Console 주문 스크린샷, 형 지시로 임시 반영(18:45 조회 땐 GA4 에 iap_start 만 있고 iap_purchase 미도착). 도착하면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 300(세금 5% 포함) ÷ 1.05 × 0.85"
+      "added": "2026-12-31 · Play Console 주문 스크린샷, 형 지시로 임시 반영(18:45 조회 땐 GA4 에 iap_start 만 있고 iap_purchase 미도착). 도착하면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 300(세금 5% 포함) ÷ 1.05 × 0.85",
+      "ga4": true
     }
   ]
 }
