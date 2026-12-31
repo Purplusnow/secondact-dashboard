@@ -2283,7 +2283,7 @@
     },
     {
       "date": "2026-12-31",
-      "ads": 25128,
+      "ads": 25240,
       "admob": {
         "USD": 14.88
       },
@@ -2308,14 +2308,15 @@
     },
     {
       "date": "2027-01-01",
-      "ads": 3171,
+      "ads": 3709,
       "admob": {
-        "USD": 3.29
+        "USD": 3.81
       },
       "admob_apps": {
-        "Abyss Lantern: Idle Deep RPG": 1.49,
-        "Crown & Coin: Idle Estate": 0.88,
-        "Playball Seventeen: Baseball": 0.77,
+        "Abyss Lantern: Idle Deep RPG": 1.45,
+        "Playball Seventeen: Baseball": 1.17,
+        "Crown & Coin: Idle Estate": 0.91,
+        "Merge Railway: Train Makeover": 0.13,
         "Second Act: Property Tycoon": 0.09,
         "Real Claw: 3D Claw Machine": 0.03,
         "Billiards Master: Pool & Carom": 0.01,
@@ -2326,8 +2327,8 @@
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2027-01-01T03:33:08+09:00",
-    "admob": "2027-01-01T03:37:40+09:00",
+    "ads": "2027-01-01T04:32:55+09:00",
+    "admob": "2027-01-01T04:32:56+09:00",
     "iap_scanned": "2026-12-31"
   }
 }
