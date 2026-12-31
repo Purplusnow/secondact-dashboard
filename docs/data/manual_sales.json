@@ -357,6 +357,19 @@
       "kind": "iap",
       "sku": "haemu_full",
       "added": "2026-12-31 · Play Console 주문 스크린샷, 형 지시로 임시 반영(18:10 조회 땐 GA4 에 12/31 데이터 없음). GA4 paywall_buy 가 들어오면 ga4:true 로 바꿀 것(이중 집계 방지, 그땐 USD 4.99 근사로 잡힘). earn = 706/1.1(JP 부가세) × 0.85"
+    },
+    {
+      "order": "GPA.3361-5032-8562-48764",
+      "package": "com.purplusnow.playballseventeen",
+      "at": "2026-12-31T18:32+09:00",
+      "date": "2026-12-31",
+      "country": "TW",
+      "currency": "TWD",
+      "price": 300,
+      "earn": 242.86,
+      "kind": "iap",
+      "sku": "patron",
+      "added": "2026-12-31 · Play Console 주문 스크린샷, 형 지시로 임시 반영(18:45 조회 땐 GA4 에 iap_start 만 있고 iap_purchase 미도착). 도착하면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 300(세금 5% 포함) ÷ 1.05 × 0.85"
     }
   ]
 }
