@@ -1651,8 +1651,8 @@
      "CrownCoin_US_AOS_Live",
      "CrownCoin_KR_AOS_Live"
     ],
-    "conv": 17.0,
-    "cost": 10969
+    "conv": 18.0,
+    "cost": 11130
    },
    "com.purplusnow.kickoffseventeen": {
     "campaigns": [
@@ -1660,7 +1660,7 @@
      "Kickoff17_JP_AOS_Live"
     ],
     "conv": 2.0,
-    "cost": 569
+    "cost": 568
    },
    "com.purplusnow.playballseventeen": {
     "campaigns": [
@@ -1669,8 +1669,8 @@
      "PlayBall17_KR_AOS_Live",
      "PlayBall17_US_AOS_Live"
     ],
-    "conv": 120.0,
-    "cost": 14572
+    "conv": 121.0,
+    "cost": 14177
    },
    "com.purplusnow.secondactlife": {
     "campaigns": [
@@ -1689,16 +1689,16 @@
      "CrownCoin_US_AOS_Live",
      "CrownCoin_KR_AOS_Live"
     ],
-    "conv": 0.0,
-    "cost": 745
+    "conv": 1.0,
+    "cost": 1956
    },
    "com.purplusnow.kickoffseventeen": {
     "campaigns": [
      "Kickoff17_KR_AOS_Live",
      "Kickoff17_JP_AOS_Live"
     ],
-    "conv": 0.0,
-    "cost": 74
+    "conv": 2.0,
+    "cost": 337
    },
    "com.purplusnow.playballseventeen": {
     "campaigns": [
@@ -1707,10 +1707,17 @@
      "PlayBall17_KR_AOS_Live",
      "PlayBall17_US_AOS_Live"
     ],
-    "conv": 2.0,
-    "cost": 1021
+    "conv": 16.0,
+    "cost": 2501
+   },
+   "com.purplusnow.secondactlife": {
+    "campaigns": [
+     "SALife_DE_AOS_Live"
+    ],
+    "conv": 0.0,
+    "cost": 149
    }
   }
  },
- "updated": "2027-01-02T00:33:08+09:00"
+ "updated": "2027-01-02T01:32:47+09:00"
 }
