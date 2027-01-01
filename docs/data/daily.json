@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "note": "하루 한 줄. 숫자면 원화, {\"USD\": 8.97}이면 그날 환율로 환산. 날짜는 모두 KST 기준.",
   "daily": [
     {
@@ -2308,18 +2308,18 @@
     },
     {
       "date": "2027-01-01",
-      "ads": 21774,
+      "ads": 26126,
       "admob": {
-        "USD": 16.61
+        "USD": 17.17
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 5.84,
-        "Playball Seventeen: Baseball": 4.56,
-        "Abyss Lantern: Idle Deep RPG": 2.71,
-        "Second Act: Property Tycoon": 1.6,
-        "Real Claw: 3D Claw Machine": 1.16,
+        "Crown & Coin: Idle Estate": 6.03,
+        "Playball Seventeen: Baseball": 4.71,
+        "Abyss Lantern: Idle Deep RPG": 2.85,
+        "Second Act: Property Tycoon": 1.64,
+        "Real Claw: 3D Claw Machine": 1.18,
         "Kickoff Seventeen: Soccer Star": 0.38,
-        "Merge Railway: Train Makeover": 0.19,
+        "Merge Railway: Train Makeover": 0.21,
         "Pocket Pitwall: Racing Manager": 0.06,
         "Rooftop Weather: Live Sky": 0.03,
         "Reelhaven: Fishing & Grill": 0.03,
@@ -2328,12 +2328,23 @@
         "Checkday: Mood & Habit Diary": 0.01,
         "Jumpball Seventeen: Basketball": 0.01
       }
+    },
+    {
+      "date": "2027-01-02",
+      "ads": 1839,
+      "admob": {
+        "USD": 0.05
+      },
+      "admob_apps": {
+        "Crown & Coin: Idle Estate": 0.04,
+        "Playball Seventeen: Baseball": 0.01
+      }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
-    "ads": "2027-01-01T23:32:58+09:00",
-    "admob": "2027-01-01T23:32:59+09:00",
+    "ads": "2027-01-02T00:33:08+09:00",
+    "admob": "2027-01-02T00:33:09+09:00",
     "iap_scanned": "2027-01-01"
   }
 }
