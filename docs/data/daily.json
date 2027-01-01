@@ -2313,8 +2313,8 @@
         "USD": 17.17
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 6.03,
-        "Playball Seventeen: Baseball": 4.71,
+        "Crown & Coin: Idle Estate": 6.02,
+        "Playball Seventeen: Baseball": 4.72,
         "Abyss Lantern: Idle Deep RPG": 2.85,
         "Second Act: Property Tycoon": 1.64,
         "Real Claw: 3D Claw Machine": 1.18,
@@ -2333,18 +2333,22 @@
       "date": "2027-01-02",
       "ads": 1839,
       "admob": {
-        "USD": 0.05
+        "USD": 0.51
       },
       "admob_apps": {
-        "Crown & Coin: Idle Estate": 0.04,
-        "Playball Seventeen: Baseball": 0.01
+        "Crown & Coin: Idle Estate": 0.24,
+        "Playball Seventeen: Baseball": 0.21,
+        "Second Act: Property Tycoon": 0.02,
+        "Real Claw: 3D Claw Machine": 0.02,
+        "Rooftop Weather: Live Sky": 0.01,
+        "Pocket Pitwall: Racing Manager": 0.01
       }
     }
   ],
   "synced": {
     "iap": "2026-12-12T12:12:52+09:00",
     "ads": "2027-01-02T00:33:08+09:00",
-    "admob": "2027-01-02T00:33:09+09:00",
+    "admob": "2027-01-02T01:23:59+09:00",
     "iap_scanned": "2027-01-01"
   }
 }
