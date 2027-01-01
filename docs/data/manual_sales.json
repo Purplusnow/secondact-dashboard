@@ -397,6 +397,19 @@
       "kind": "iap",
       "sku": "pass",
       "added": "2027-01-01 · Play Console 주문 스크린샷, 형 지시로 임시 반영. GA4 에 도착하면 ga4:true 로 바꿀 것(이중 집계 방지). earn = 12,000 × 0.85"
+    },
+    {
+      "order": "GPA.3368-0689-0773-16612",
+      "package": "com.purplusnow.realclaw",
+      "at": "2027-01-01T16:22+09:00",
+      "date": "2027-01-01",
+      "country": "US",
+      "currency": "USD",
+      "price": 3.69,
+      "earn": 3.14,
+      "kind": "iap",
+      "sku": "pass_refill",
+      "added": "2027-01-01 · Play Console 주문 스크린샷으로 임시 반영. GA4 에 도착하면 ga4:true 로 바꿀 것(이중 집계 방지). 국가는 GA4 의 16:22 iap_start(미국) 기준. earn = 3.69 × 0.85 추정(3.69 에 미국 판매세가 들어 있으면 실제는 조금 적음)"
     }
   ]
 }
